@@ -1,0 +1,4938 @@
+﻿<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Kalin Barsak Bakterileri - Detayli Karakterizasyon</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+    <script src="https://unpkg.com/lucide@latest"></script>
+    <style>
+        body { font-family: 'Inter', sans-serif; }
+        .mono { font-family: 'JetBrains Mono', monospace; }
+
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar { width: 8px; height: 8px; }
+        ::-webkit-scrollbar-track { background: #0f172a; }
+        ::-webkit-scrollbar-thumb { background: #334155; border-radius: 4px; }
+        ::-webkit-scrollbar-thumb:hover { background: #475569; }
+
+        /* Animations */
+        @keyframes fadeIn { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: translateY(0); } }
+        .animate-fade-in { animation: fadeIn 0.3s ease-out; }
+
+        @keyframes pulse-glow {
+            0%, 100% { box-shadow: 0 0 20px rgba(59, 130, 246, 0.1); }
+            50% { box-shadow: 0 0 30px rgba(59, 130, 246, 0.3); }
+        }
+        .glow-effect { animation: pulse-glow 3s infinite; }
+
+        /* Glassmorphism */
+        .glass {
+            background: rgba(15, 23, 42, 0.7);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Gradient Text */
+        .gradient-text {
+            background: linear-gradient(135deg, #60a5fa 0%, #a78bfa 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+        }
+
+        /* Grid Pattern Background */
+        .bg-grid {
+            background-image: linear-gradient(rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+            linear-gradient(90deg, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+            background-size: 40px 40px;
+        }
+
+        .bacteria-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .bacteria-card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 20px 40px -10px rgba(0, 0, 0, 0.5);
+        }
+
+        /* Status Colors */
+        .status-beneficial { background: rgba(34, 197, 94, 0.2); color: #4ade80; border: 1px solid rgba(34, 197, 94, 0.3); }
+        .status-pathogen { background: rgba(239, 68, 68, 0.2); color: #f87171; border: 1px solid rgba(239, 68, 68, 0.3); }
+        .status-opportunist { background: rgba(245, 158, 11, 0.2); color: #fbbf24; border: 1px solid rgba(245, 158, 11, 0.3); }
+        .status-dual { background: rgba(168, 85, 247, 0.2); color: #c084fc; border: 1px solid rgba(168, 85, 247, 0.3); }
+
+        .phylum-badge {
+            background: linear-gradient(135deg, rgba(59, 130, 246, 0.2), rgba(147, 51, 234, 0.2));
+            border: 1px solid rgba(59, 130, 246, 0.3);
+        }
+
+        /* Phylum specific colors */
+        .phylum-Firmicutes { border-left: 4px solid #8b5cf6; }
+        .phylum-Bacteroidetes { border-left: 4px solid #06b6d4; }
+        .phylum-Proteobacteria { border-left: 4px solid #f43f5e; }
+        .phylum-Actinobacteria { border-left: 4px solid #f59e0b; }
+        .phylum-Fusobacteria { border-left: 4px solid #ec4899; }
+        .phylum-Spirochaetes { border-left: 4px solid #10b981; }
+        .phylum-Verrucomicrobia { border-left: 4px solid #3b82f6; }
+        .phylum-Synergistetes { border-left: 4px solid #6366f1; }
+        .phylum-Lentisphaerae { border-left: 4px solid #14b8a6; }
+        .phylum-Candidatus { border-left: 4px solid #64748b; }
+
+        /* Multi-select dropdown styles */
+        .multi-select-container {
+            position: relative;
+        }
+        
+        .multi-select-dropdown {
+            position: absolute;
+            top: 100%;
+            left: 0;
+            right: 0;
+            z-index: 1000;
+            background: rgba(15, 23, 42, 0.95);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+            border-radius: 0.75rem;
+            margin-top: 0.5rem;
+            max-height: 300px;
+            overflow-y: auto;
+            display: none;
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+        }
+        
+        .multi-select-dropdown.active {
+            display: block;
+        }
+        
+        .multi-select-option {
+            padding: 0.75rem 1rem;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: all 0.2s;
+        }
+        
+        .multi-select-option:hover {
+            background: rgba(59, 130, 246, 0.2);
+        }
+        
+        .multi-select-option.selected {
+            background: rgba(59, 130, 246, 0.3);
+        }
+        
+        .multi-select-checkbox {
+            width: 1rem;
+            height: 1rem;
+            border: 2px solid rgba(255, 255, 255, 0.3);
+            border-radius: 0.25rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.2s;
+        }
+        
+        .multi-select-option.selected .multi-select-checkbox {
+            background: #3b82f6;
+            border-color: #3b82f6;
+        }
+        
+        .multi-select-trigger {
+            cursor: pointer;
+            user-select: none;
+        }
+        
+        .selected-tags {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-top: 0.5rem;
+        }
+        
+        .selected-tag {
+            background: rgba(59, 130, 246, 0.2);
+            border: 1px solid rgba(59, 130, 246, 0.3);
+            color: #60a5fa;
+            padding: 0.25rem 0.75rem;
+            border-radius: 0.5rem;
+            font-size: 0.875rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        
+        .selected-tag button {
+            color: #60a5fa;
+            hover: color: white;
+        }
+    </style>
+</head>
+<body class="bg-slate-950 text-slate-200 min-h-screen bg-grid overflow-x-hidden">
+
+    <!-- Navigation -->
+    <nav class="fixed top-0 w-full z-50 glass border-b border-slate-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex items-center justify-between h-16">
+                <div class="flex items-center gap-3">
+                    <i data-lucide="microscope" class="w-8 h-8 text-blue-400"></i>
+                    <div>
+                        <h1 class="text-xl font-bold gradient-text">MicroBioMap</h1>
+                        <p class="text-xs text-slate-400 mono">KALIN BARSAK BAKTERILERI</p>
+                    </div>
+                </div>
+                <div class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-400">
+                    <span class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-green-400"></div> Faydali</span>
+                    <span class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-red-400"></div> Patojen</span>
+                    <span class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-amber-400"></div> Oportunist</span>
+                    <span class="flex items-center gap-2"><div class="w-2 h-2 rounded-full bg-purple-400"></div> Cift Yonlu</span>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <div class="pt-24 pb-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto">
+        <div class="text-center mb-12">
+            <h2 class="text-4xl md:text-5xl font-bold mb-4 text-white">Barsak Mikrobiyota Atlasi</h2>
+            <p class="text-lg text-slate-400 max-w-3xl mx-auto mb-8">
+                384 bakteri turunun metabolik etkileri, hastalik iliskileri ve klinik onemi uzerine 
+                kapsamli, aranabilir ve interaktif veritabani.
+            </p>
+
+            <!-- Stats -->
+            <div class="grid grid-cols-2 md:grid-cols-5 gap-4 max-w-4xl mx-auto mb-8">
+                <div class="glass rounded-xl p-4">
+                    <div class="text-2xl font-bold text-blue-400" id="stat-total">384</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider">Toplam Tur</div>
+                </div>
+                <div class="glass rounded-xl p-4">
+                    <div class="text-2xl font-bold text-green-400" id="stat-beneficial">172</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider">Faydali</div>
+                </div>
+                <div class="glass rounded-xl p-4">
+                    <div class="text-2xl font-bold text-red-400" id="stat-pathogen">56</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider">Patojen</div>
+                </div>
+                <div class="glass rounded-xl p-4">
+                    <div class="text-2xl font-bold text-amber-400" id="stat-opportunist">154</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider">Oportunist</div>
+                </div>
+                <div class="glass rounded-xl p-4">
+                    <div class="text-2xl font-bold text-purple-400" id="stat-phyla">10</div>
+                    <div class="text-xs text-slate-400 uppercase tracking-wider">Filo</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Search & Filters -->
+        <div class="glass rounded-2xl p-6 mb-8 glow-effect">
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div class="relative md:col-span-2">
+                    <i data-lucide="search" class="absolute left-3 top-3 w-5 h-5 text-slate-400"></i>
+                    <input type="text" id="searchInput" placeholder="Bakteri adi, metabolizma veya hastalik ara..." 
+                           class="w-full pl-10 pr-4 py-2.5 bg-slate-900/50 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 focus:border-transparent outline-none text-slate-200 placeholder-slate-500">
+                </div>
+
+                <select id="phylumFilter" class="px-4 py-2.5 bg-slate-900/50 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-slate-200 cursor-pointer">
+                    <option value="">Tum Filolar</option>
+                    <option value="Firmicutes">Firmicutes (122)</option>
+                    <option value="Proteobacteria">Proteobacteria (109)</option>
+                    <option value="Bacteroidetes">Bacteroidetes (63)</option>
+                    <option value="Actinobacteria">Actinobacteria (57)</option>
+                    <option value="Fusobacteria">Fusobacteria (14)</option>
+                    <option value="Spirochaetes">Spirochaetes (8)</option>
+                    <option value="Synergistetes">Synergistetes (5)</option>
+                    <option value="Verrucomicrobia">Verrucomicrobia (2)</option>
+                    <option value="Lentisphaerae">Lentisphaerae (1)</option>
+                    <option value="Candidatus (TM7/SR1)">Candidatus (TM7/SR1) (3)</option>
+                </select>
+
+                <select id="classFilter" class="px-4 py-2.5 bg-slate-900/50 border border-slate-700 rounded-xl focus:ring-2 focus:ring-blue-500 outline-none text-slate-200 cursor-pointer">
+                    <option value="">Tum Siniflar</option>
+                    <option value="Faydali">Faydali (172)</option>
+                    <option value="Oportunist">Oportunist (154)</option>
+                    <option value="Patojen">Patojen (56)</option>
+                    <option value="Cift Yonlu">Cift Yonlu (2)</option>
+                </select>
+            </div>
+
+            <!-- Disease Multi-Select -->
+            <div class="mt-4 multi-select-container" id="diseaseFilterContainer">
+                <label class="block text-sm font-medium text-slate-400 mb-2">Hastaliklara Gore Filtrele (Coklu Secim)</label>
+                <div class="multi-select-trigger px-4 py-2.5 bg-slate-900/50 border border-slate-700 rounded-xl text-slate-300 cursor-pointer flex items-center justify-between" onclick="toggleDiseaseDropdown()">
+                    <span id="diseaseTriggerText">Hastalik secin...</span>
+                    <i data-lucide="chevron-down" class="w-5 h-5 text-slate-400"></i>
+                </div>
+                <div class="multi-select-dropdown" id="diseaseDropdown">
+                    <!-- Disease options will be populated here -->
+                </div>
+                <div class="selected-tags" id="selectedDiseaseTags"></div>
+            </div>
+
+            <div class="mt-4 flex flex-wrap gap-2" id="activeFilters">
+                <!-- Active filters will appear here -->
+            </div>
+        </div>
+
+        <!-- Results Grid -->
+        <div id="bacteriaGrid" class="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6">
+            <!-- Cards will be injected here -->
+        </div>
+
+        <div id="noResults" class="hidden text-center py-20">
+            <i data-lucide="search-x" class="w-16 h-16 mx-auto text-slate-600 mb-4"></i>
+            <p class="text-slate-400">Sonuc bulunamadi. Farkli arama kriterleri deneyin.</p>
+        </div>
+
+        <!-- Load More Button -->
+        <div class="mt-8 text-center">
+            <button id="loadMoreBtn" class="px-6 py-3 bg-blue-600 hover:bg-blue-500 text-white rounded-xl font-medium transition-colors hidden">
+                Daha Fazla Goster
+            </button>
+        </div>
+    </div>
+
+    <!-- Detail Modal -->
+    <div id="detailModal" class="fixed inset-0 z-[100] hidden">
+        <div class="absolute inset-0 bg-black/80 backdrop-blur-sm" onclick="closeModal()"></div>
+        <div class="absolute inset-0 flex items-center justify-center p-4 pointer-events-none">
+            <div class="bg-slate-900 border border-slate-700 rounded-2xl max-w-3xl w-full max-h-[90vh] overflow-y-auto pointer-events-auto shadow-2xl">
+                <div id="modalContent" class="p-6">
+                    <!-- Content injected here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Comprehensive Bacteria Database - Updated with full names
+        const bacteriaData = [
+  {
+    "name": "Clostridium butyricum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Butirik asit üreticisi, nişasta fermantasyonu",
+    "effects": "Anti-enflamatuar, barsak bariyer bütünlüğü, kolonositler için enerji kaynağı",
+    "diseases": "Antibiyotik-associated diyare, IBS, inflamatuar barsak hastalıkları (azlığında)",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium beijerinckii",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Aseton-bütanol fermantasyonu, selülozik materyal parçalama",
+    "effects": "Kısa zincirli yağ asitleri (SCFA) üretimi",
+    "diseases": "Nadiren patojenik",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium sporogenes",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Triptofan metabolizması, indol türevleri üretimi",
+    "effects": "Barsak-beyin aksisi, serotonin prekürsörleri",
+    "diseases": "Depresyon, anksiyete ile ilişkili olabilir",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium bolteae",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Belirsiz",
+    "diseases": "Otizm spektrum bozukluklarında artış bildirilmiştir",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium symbiosum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "İBS'de değişkenlik gösterir",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium clostridioforme",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "İmmün modülasyon",
+    "diseases": "İntraabdominal enfeksiyonlar, bakteriyemi",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium innocuum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Glukoz fermantasyonu",
+    "effects": "Belirsiz",
+    "diseases": "İmmün yetmezlikli hastalarda enfeksiyon riski",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium ramosum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Yüksek yağlı diyetle artış",
+    "effects": "GLUT2 transkripsiyonunu artırır, glukoz absorbsiyonunu yükseltir",
+    "diseases": "Obezite, metabolik sendrom (çokluğunda)",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium saccharolyticum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Nişasta parçalama",
+    "effects": "SCFA üretimi",
+    "diseases": "Diyabet tip 2'de azalma",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium sphenoides",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Nadiren patojenik",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium celerecrescens",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Hızlı büyüme, karbonhidrat kullanımı",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium hathewayi",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Belirsiz",
+    "diseases": "Bakteriyemi, ciddi enfeksiyonlar",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium citroniae",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Belirsiz",
+    "diseases": "Yara enfeksiyonları",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium aldenense",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium bartlettii",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Yaşlılarda azalma",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium phytofermentans",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Selülozik materyal parçalama",
+    "effects": "Yüksek etanol ve SCFA",
+    "diseases": "Veri sınırlı",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium saccharogumia",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Nişasta fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium difficile",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Patojen",
+    "metabolism": "Toksin A/B üretimi, spor oluşumu",
+    "effects": "Şiddetli inflamasyon, psevdomembranöz kolit, toksik megakolon",
+    "diseases": "Antibiyotik-associated diyare, rekürren C. difficile enfeksiyonu",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium perfringens",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Patojen",
+    "metabolism": "Alfa-toksin (fosfolipaz C), çoklu virülans faktörleri",
+    "effects": "Gaz gangreni, myonekroz, enteritis nekroticans, toksik şok",
+    "diseases": "Yara enfeksiyonları, besin zehirlenmesi, kan akımı enfeksiyonları",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium septicum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Patojen",
+    "metabolism": "Alfa-toksin (pore-forming), septikolizin",
+    "effects": "Gaz gangreni (travmatik/travmasız), kolorektal kanser ile ilişki",
+    "diseases": "Yüksek mortaliteli atraumatik gaz gangreni, malignite ile ilişkili enfeksiyonlar",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Clostridium tertium",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Belirsiz",
+    "diseases": "Nötropenik hastalarda bakteriyemi",
+    "family": "Clostridiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Blautia hydrogenotrophica",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "H2/CO2 kullanımı, asetojenik",
+    "effects": "Metan metabolizması, SCFA üretimi",
+    "diseases": "Obezitede artış, diyette düşük lif ilişkisi",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Blautia producta",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Güçlü asetat ve propiyonat üreticisi",
+    "effects": "Lipid metabolizması, karaciğer yağlanması azaltımı",
+    "diseases": "Metabolik sendromda değişken",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Blautia wexlerae",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Asetat ve propiyonat üretimi",
+    "effects": "Glikoz metabolizması üzerine olumlu etki",
+    "diseases": "Tip 2 diyabet, obezite",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Blautia glucerasea",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Glukoz fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Blautia hansenii",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Blautia luti",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Blautia coccoides",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "İmmün yetmezlik",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Blautia schinkii",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Blautia faecis",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Blautia obeum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "İzovalerik asit, asetat üretimi",
+    "effects": "İmmün modülasyon",
+    "diseases": "İmmün yetmezlik",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Blautia stercoris",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Roseburia intestinalis",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Güçlü butirat üreticisi (But/Buk genleri)",
+    "effects": "Treg hücre indüksiyonu, anti-enflamatuar, kolonosit enerjisi",
+    "diseases": "Ülseratif kolit, Crohn hastalığı, kolorektal kanser (azlığında)",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Roseburia hominis",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Butirat üretimi, farellik asit",
+    "effects": "HDAC inhibitörü, anti-kanser, barsak bariyeri",
+    "diseases": "İBD, depresyon, Parkinson'da azalma",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Roseburia inulinivorans",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "İnülin fermantasyonu, fukozdan propiyonat",
+    "effects": "Metabolik esneklik (butirat/propiyonat)",
+    "diseases": "Diyabet, obezite",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Roseburia faecis",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Butirat üretimi",
+    "effects": "Anti-enflamatuar",
+    "diseases": "İBD",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Roseburia cecicola",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Butirat üretimi",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Roseburia mucinivorans",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Mukin degradasyonu",
+    "effects": "Barsak mukus bariyeri ile etkileşim",
+    "diseases": "Veri sınırlı",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Coprococcus comes",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Butirat üretimi (Buk geni)",
+    "effects": "Dopamin metaboliti DOPAC üretimi, nörotransmisyon",
+    "diseases": "Depresyon, Parkinson'da azalma",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Coprococcus catus",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Butirat ve propiyonat (çift yönlü)",
+    "effects": "Akrylat yolu, laktat kullanımı",
+    "diseases": "Dil gelişiminde gecikme (azlığında)",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Coprococcus eutactus",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Çift butirat yolu (But+Buk), yüksek SCFA",
+    "effects": "Nöro-gelişim, mental sağlık, histon asetilasyonu",
+    "diseases": "Depresyon, Parkinson, otizm, dil gecikmesi",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Anaerostipes hadrus",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Yüksek butirat, 5-FU metabolizması",
+    "effects": "Anti-enflamatuar, immün tolerans",
+    "diseases": "Kanser kemoterapisinde etkisizlik riski (5-FU metabolizması nedeniyle)",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Anaerostipes caccae",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktattan butirat, çapraz-beslenme",
+    "effects": "Gıda intoleransları, barsak bariyeri, Treg indüksiyonu",
+    "diseases": "İmmün yetmezlik, alerjiler",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Anaerostipes butyraticus",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Butirat üretimi",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Lachnospiraceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Faecalibacterium prausnitzii",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Yüksek butirat, salisilik asit üretimi",
+    "effects": "En önemli anti-enflamatuar bakteri, Treg indüksiyonu, HDAC inhibitörü",
+    "diseases": "Crohn hastalığı, ülseratif kolit, kolorektal kanser, obezite, diyabet (tümünde azalma)",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Faecalibacterium longum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Butirat üretimi",
+    "effects": "Anti-enflamatuar",
+    "diseases": "İBD",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Ruminococcus bromii",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Nişasta parçalama (pullulanaz), dirençli nişasta",
+    "effects": "Kabızlık tedavisi, SCFA üretimi",
+    "diseases": "Direncil nişasta metabolizması bozukluğu",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Ruminococcus albus",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Selüloz parçalama",
+    "effects": "SCFA üretimi",
+    "diseases": "Hayvansal beslenme, insan verisi sınırlı",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Ruminococcus callidus",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Nişasta parçalama",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Ruminococcus champanellensis",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Nişasta parçalama",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Ruminococcus bicirculans",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Nişasta parçalama",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Ruminococcus torques",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Mukin degradasyonu (keystone species)",
+    "effects": "Mukus bariyeri döngüsü, Bacteroides beslenmesi",
+    "diseases": "İBD'de artış (mukin tüketimi), barsak bariyeri bozukluğu",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Ruminococcus gauvreauii",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Ruminococcus gnavus",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Mukolitik, inflamatuar polisakkarit üretimi (glukan)",
+    "effects": "Crohn'de artış, siyalik asit metabolizması",
+    "diseases": "Crohn hastalığı, İBD (çokluğunda), parodontitis",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Ruminococcus lactaris",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktoz fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Laktoz intoleransı",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Ruminococcus flavefaciens",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Selüloz parçalama",
+    "effects": "SCFA üretimi",
+    "diseases": "Hayvansal beslenme",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Subdoligranulum variabile",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Butirat üretimi",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Ruminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Erysipelatoclostridium ramosum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Glukoz absorbsiyonunu artırma (GLUT2)",
+    "effects": "Yüksek yağlı diyetle obeziteyi destekler",
+    "diseases": "Obezite, metabolik sendrom, radyasyon enteriti",
+    "family": "Erysipelotrichiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Erysipelatoclostridium innocuum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "İmmün yetmezlikte fırsatçı enfeksiyon",
+    "diseases": "İmmün yetmezlik",
+    "family": "Erysipelotrichiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Erysipelothrix rhusiopathiae",
+    "gram": "+",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Glukoz fermantasyonu",
+    "effects": "Deri enfeksiyonları (erizipeloid), septisemi",
+    "diseases": "Erizipeloid, endokardit (hayvandan insana)",
+    "family": "Erysipelotrichiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Turicibacter sanguinis",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "İmmün ev bostası",
+    "diseases": "Metabolik hastalıklarda değişken",
+    "family": "Erysipelotrichiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Turicibacter bilis",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Erysipelotrichiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Turicibacter reiteri",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Erysipelotrichiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Holdemania filiformis",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Erysipelotrichiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Solobacterium moorei",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Bad breath (kötü nefes), periodontal hastalık",
+    "diseases": "Oral enfeksiyonlar",
+    "family": "Erysipelotrichiaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Veillonella parvula",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Laktat kullanımı (laktoz fermentasyonu yok), asetat/propiyonat",
+    "effects": "Oral mikrobiyota, nötrofillerde NET oluşumu, ICAM-1 indüksiyonu",
+    "diseases": "Periodontitis, sinüzit, menenjit, osteomiyelit",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Veillonella atypica",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktat kullanımı",
+    "effects": "Oral biyofilm stabilizasyonu",
+    "diseases": "Oral enfeksiyonlar (fırsatçı)",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Veillonella dispar",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktat kullanımı",
+    "effects": "Oral sağlık",
+    "diseases": "Periodontal hastalıklar",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Veillonella ratti",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktat kullanımı",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Veillonella tobetsuensis",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktat kullanımı",
+    "effects": "Oral mikrobiyota",
+    "diseases": "Veri sınırlı",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Veillonella rogosae",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktat kullanımı",
+    "effects": "Oral sağlık",
+    "diseases": "Veri sınırlı",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Veillonella criceti",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktat kullanımı",
+    "effects": "Oral mikrobiyota",
+    "diseases": "Veri sınırlı",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Veillonella denticariosi",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktat kullanımı",
+    "effects": "Diş çürüğü riski",
+    "diseases": "Dental karies",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Veillonella infantium",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktat kullanımı",
+    "effects": "Bağırsak mikrobiyota gelişimi",
+    "diseases": "Veri sınırlı",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Veillonella magna",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktat kullanımı",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Dialister invisus",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Amino asit fermentasyonu",
+    "effects": "İnflamatuar yanıt",
+    "diseases": "Periodontitis, sistemik enfeksiyonlar",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Dialister pneumosintes",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Amino asit kullanımı",
+    "effects": "Solunum yolu enfeksiyonları",
+    "diseases": "Sinüzit, akciğer apseleri",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Dialister microaerophilus",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Belirsiz",
+    "diseases": "İmmün yetmezlik",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Dialister succinatiphilus",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Süksinat kullanımı",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Dialister propionicifaciens",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Propiyonat üretimi",
+    "effects": "Metabolik sağlık",
+    "diseases": "Veri sınırlı",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Megasphaera elsdenii",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Zincir uzatma (C2→C4→C6), laktat dismutasyonu",
+    "effects": "Asitik-bütirik-kaproik asit üretimi, laktik asittozis önleme",
+    "diseases": "Rumen asidozu, metabolik hastalıklar",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Megasphaera micronuciformis",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "İmmün yetmezlik",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Megasphaera cerevisiae",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Veillonellaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Acidaminococcus fermentans",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Amino asit fermentasyonu (glutamat), asetat/bütirik üretimi",
+    "effects": "Enerji metabolizması",
+    "diseases": "Veri sınırlı",
+    "family": "Acidaminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Acidaminococcus intestini",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Amino asit fermentasyonu",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Acidaminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Phascolarctobacterium faecium",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Süksinat kullanımı, propiyonat üretimi",
+    "effects": "Metabolik sağlık, anti-enflamatuar",
+    "diseases": "Depresyon, metabolik sendrom",
+    "family": "Acidaminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Phascolarctobacterium succinatutens",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Süksinat kullanımı",
+    "effects": "SCFA üretimi",
+    "diseases": "Veri sınırlı",
+    "family": "Acidaminococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus salivarius",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Lizozim üretimi, biyofilm formasyonu",
+    "effects": "Oral sağlık, patojen antagonizması (Streptococcus pyogenes inhibisyonu)",
+    "diseases": "Oral enfeksiyonlar, bad breath",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus parasanguinis",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Oral biyofilm, diş plağı",
+    "diseases": "Endokardit (fırsatçı)",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus mitis",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu, H2O2 üretimi",
+    "effects": "Oral kolonizasyon, immün ev bostası",
+    "diseases": "Bakteriyemi, endokardit, menenjit (fırsatçı)",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus oralis",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Oral mikrobiyota",
+    "diseases": "Endokardit, sistemik enfeksiyonlar",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus anginosus",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu, gaz oluşumu",
+    "effects": "Abse formasyonu, periyodontal hastalık",
+    "diseases": "Akciğer apseleri, karaciğer apseleri, bakteriyemi",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus gordonii",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Oral biyofilm stabilizasyonu",
+    "diseases": "Endokardit",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus sanguis",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Oral sağlık",
+    "diseases": "Endokardit",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus vestibularis",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "H2O2, üreaz üretimi, pH artışı",
+    "effects": "Oral mukoza koruma",
+    "diseases": "Oral enfeksiyonlar",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus thermophilus",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Laktik asit fermantasyonu, süt ürünleri",
+    "effects": "Laktoz sindirimi, patojen inhibisyonu",
+    "diseases": "Laktoz intoleransı, gastrointestinal hastalıklar",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus mutans",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Patojen",
+    "metabolism": "Glukan üretimi, ekstraselüler polisakkaritler",
+    "effects": "Diş çürüğü (dental karies), asit üretimi",
+    "diseases": "Dental karies, plak formasyonu",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus pneumoniae",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Patojen",
+    "metabolism": "Kapsül polisakkaritleri",
+    "effects": "Pnömoni, menenjit, otitis media, sinüzit",
+    "diseases": "İnvasif pnömokokal hastalıklar",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus pyogenes",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Patojen",
+    "metabolism": "M-protein, streptolizin O/S, pirojenik eksotoksinler",
+    "effects": "Faranjit, tonsillit, skarlatina, romatizmal ateş, glomerülonefrit",
+    "diseases": "İnvasif grup A streptokokal enfeksiyonlar, nekrotizan fasiit",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus agalactiae",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Patojen",
+    "metabolism": "Kapsül, hemolizin B/C",
+    "effects": "Neonatal sepsis, menenjit, pnomoni, postpartum endometrit",
+    "diseases": "Grup B streptokokal hastalığı (GBS)",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus equinus",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Bağırsak mikrobiyota",
+    "diseases": "Endokardit (fırsatçı)",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Streptococcus gallolyticus",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Kolorektal kanser ile ilişki, biliyer enfeksiyonlar",
+    "diseases": "Endokardit, kolorektal kanser, bakteriyemi",
+    "family": "Streptococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Enterococcus faecalis",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Bile asidi dekonjugasyonu, sitolizin, aggregation substance",
+    "effects": "Endokardit, üriner sistem enfeksiyonları, bakteriyemi",
+    "diseases": "L-DOPA dekarboksilasyonu (Parkinson ilacı etkisizliği), nosokomiyal enfeksiyonlar",
+    "family": "Enterococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Enterococcus faecium",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Bile asidi metabolizması, bakteriosin üretimi",
+    "effects": "İmmün modülasyon, patojen inhibisyonu (SF68 straini)",
+    "diseases": "Vancomycin-resistan enterokok (VRE), bakteriyemi, enfeksiyonlar",
+    "family": "Enterococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Enterococcus durans",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Probiyotik potansiyel",
+    "diseases": "İmmün yetmezlik",
+    "family": "Enterococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Enterococcus hirae",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Belirsiz",
+    "diseases": "Bakteriyemi, enfeksiyonlar",
+    "family": "Enterococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Enterococcus gallinarum",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Belirsiz",
+    "diseases": "VRE, enfeksiyonlar",
+    "family": "Enterococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Enterococcus avium",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Belirsiz",
+    "diseases": "İmmün yetmezlik",
+    "family": "Enterococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Enterococcus casseliflavus",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Karbonhidrat fermantasyonu",
+    "effects": "Belirsiz",
+    "diseases": "İmmün yetmezlik",
+    "family": "Enterococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Enterococcus mundtii",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Bakteriosin üretimi",
+    "effects": "Probiyotik potansiyel",
+    "diseases": "Veri sınırlı",
+    "family": "Enterococcaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus ruminis",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Laktik asit üretimi, probiyotik",
+    "effects": "Bağırsak bariyeri, immün modülasyon",
+    "diseases": "Gastrointestinal hastalıklar",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus gasseri",
+    "gram": "+",
+    "oxygen": "Mikroaerofilik",
+    "class": "Faydali",
+    "metabolism": "Laktik asit, H2O2 üretimi",
+    "effects": "Kilo kaybı, visseral yağ azalması, Heliobacter pylori inhibisyonu",
+    "diseases": "Obezite, metabolik sendrom",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus reuteri",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Reuterin üretimi, antimikrobiyal",
+    "effects": "Abdominal yağ patolojisini önleme, Treg indüksiyonu, hücre duvarı sağlığı",
+    "diseases": "Obezite, IBS, Helicobacter enfeksiyonu",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus salivarius",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Laktik asit, bakteriosin üretimi",
+    "effects": "Oral/bağırsak sağlığı, patojen inhibisyonu",
+    "diseases": "Periodontal hastalık, gastrointestinal enfeksiyonlar",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus mucosae",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Mukus adheransı, laktik asit",
+    "effects": "Barsak mukus bariyeri, immün tolerans",
+    "diseases": "İmmün yetmezlik",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus fermentum",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Lipaz inhibisyonu, trigliserid azaltma",
+    "effects": "Kolesterol düşürme, antioksidan",
+    "diseases": "Kolesterol yüksekliği, obezite",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus acidophilus",
+    "gram": "+",
+    "oxygen": "Mikroaerofilik",
+    "class": "Faydali",
+    "metabolism": "Laktik asit, bakteriosin",
+    "effects": "Laktoz sindirimi, bağırsak asidifikasyonu, patojen inhibisyonu",
+    "diseases": "Laktoz intoleransı, ishal, antibiyotik-associated diyare",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus casei",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Laktik asit üretimi",
+    "effects": "Bağırsak motilitesi, immün modülasyon",
+    "diseases": "Kabızlık, enfeksiyonlar",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus paracasei",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Laktik asit üretimi",
+    "effects": "Alerji önleme, barsak bariyeri",
+    "diseases": "Alerjik hastalıklar, gastrointestinal hastalıklar",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus plantarum",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Faydali",
+    "metabolism": "Fenolik asit metabolizması, NO üretimi",
+    "effects": "Antioksidan, anti-enflamatuar, barsak bariyeri",
+    "diseases": "Enflamatuar hastalıklar, enfeksiyonlar",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus johnsonii",
+    "gram": "+",
+    "oxygen": "Mikroaerofilik",
+    "class": "Faydali",
+    "metabolism": "Laktik asit, bakteriosin",
+    "effects": "Heliobacter pylori inhibisyonu, immün modülasyon",
+    "diseases": "Gastroduodenal ülser, enfeksiyonlar",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Lactobacillus crispatus",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Laktik asit, H2O2 üretimi",
+    "effects": "Vajinal/ürogenital sağlık, patojen inhibisyonu",
+    "diseases": "Bakteriyel vajinozis, üriner enfeksiyonlar",
+    "family": "Lactobacillaceae",
+    "phylum": "Firmicutes"
+  },
+  {
+    "name": "Bacteroides thetaiotaomicron",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Polisakkarit metabolizması (en geniş glukan degradasyonu), bağırsak gelişimi",
+    "effects": "Bağırsak gelişimi, enerji metabolizması",
+    "diseases": "İnce bağırsak patojen kolonizasyonu artışı (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides fragilis (NTBF)",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Polisakkarit A (PSA) ile immun tolerans, Treg indüksiyonu, TLR2 aktivasyonu",
+    "effects": "Immun tolerans, Treg indüksiyonu",
+    "diseases": "C. difficile enfeksiyonu riski, bağırsak barrier disfonksiyonu (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides fragilis (ETBF)",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "BFT toksini ile Th17/indiammasyon",
+    "effects": "Pro-inflamatuar (Th17, IL-17, NF-κB aktivasyonu)",
+    "diseases": "İnflamatuar ishal, kolorektal kanser, IBD alevlenmeleri (çokluğunda)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides caccae",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Barier fonksiyon desteği",
+    "effects": "Barier fonksiyon desteği",
+    "diseases": "ADHD, metabolik disfonksiyon (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides cellulosilyticus",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "SCFA (asetat, proprionat) üretimi",
+    "effects": "Lif fermentasyonu",
+    "diseases": "Lif fermentasyon azalması (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides dorei",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Immun tolerans desteği",
+    "effects": "Immun tolerans desteği",
+    "diseases": "Tip 1 diyabet riski (çocukluk) (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides eggerthii",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Kommensal etkileşim",
+    "effects": "Kommensal etkileşim",
+    "diseases": "Düşük gradlı inflamasyon (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides intestinalis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "SCFA üretimi",
+    "effects": "SCFA üretimi",
+    "diseases": "Bağırsak disbiyozu (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides massiliensis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Bilinmiyor",
+    "effects": "Bilinmiyor",
+    "diseases": "Metabolik sendrom (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides nordii",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Pro-inflamatuar potansiyel",
+    "effects": "Pro-inflamatuar potansiyel",
+    "diseases": "İntra-abdominal enfeksiyonlar, bakteriyemi (çokluğunda)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides ovatus",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Mukus katmanı regülasyonu",
+    "effects": "Mukus katmanı regülasyonu",
+    "diseases": "Kolon mukus bariyer zayıflığı (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides plebeius",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Immun modülasyon",
+    "effects": "Immun modülasyon",
+    "diseases": "Karbonhidrat metabolizma bozukluğu (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides stercoris",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "SCFA üretimi",
+    "effects": "SCFA üretimi",
+    "diseases": "Konstipasyon (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides uniformis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "GLP-1 ve GLP-2 artışı",
+    "effects": "GLP-1 ve GLP-2 artışı, yağ kaybı",
+    "diseases": "Obezite, insülin direnci (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides xylanisolvens",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Xilan fermentasyonu, SCFA",
+    "effects": "Xilan fermentasyonu",
+    "diseases": "Lif sindirim azalması (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides finegoldii",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Enflamatuar süreçler",
+    "effects": "Enflamatuar süreçler",
+    "diseases": "Yara enfeksiyonları, akciğer absesi (çokluğunda)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides fluxus",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Bilinmiyor",
+    "effects": "Bilinmiyor",
+    "diseases": "Enfeksiyon riski (çokluğunda)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides galacturonicus",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Pektin metabolizması",
+    "effects": "Pektin metabolizması",
+    "diseases": "Polisakkarit fermentasyon azalması (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides helcogenes",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Bilinmiyor",
+    "effects": "Bilinmiyor",
+    "diseases": "Hayvansal enfeksiyonlar (insan verisi sınırlı) (çokluğunda)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides salyersiae",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Kommensal",
+    "effects": "Kommensal",
+    "diseases": "Normal flora dengesizliği (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides turicinctus",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Enflamatuar",
+    "effects": "Enflamatuar",
+    "diseases": "Bakteriyemi, abdominal enfeksiyonlar (çokluğunda)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Bacteroides zoogleoformans",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Bilinmiyor",
+    "effects": "Bilinmiyor",
+    "diseases": "Periodontal enfeksiyonlar (çokluğunda)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Phocaeicola vulgatus",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "TLR4 antagonizması (düşük endotoksisite)",
+    "effects": "TLR4 antagonizması",
+    "diseases": "İBD, metabolik sendrom (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Phocaeicola dorei",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Immun tolerans",
+    "effects": "Immun tolerans",
+    "diseases": "Otoimmun hastalıklar riski (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Phocaeicola plebeius",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Kommensal etkileşim",
+    "effects": "Kommensal etkileşim",
+    "diseases": "Karbonhidrat metabolizma bozukluğu (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Phocaeicola massiliensis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "SCFA üretimi",
+    "effects": "SCFA üretimi",
+    "diseases": "Bağırsak disbiyozu (azlığında)",
+    "family": "Bacteroidaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Parabacteroides distasonis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Bile asidi metabolizması, GPR109a aktivasyonu",
+    "effects": "Treg indüksiyonu, IL-10 artışı, TNF-α/azaltma",
+    "diseases": "Tip 2 diyabet, obezite, NASH, IBD, kolorektal kanser (azlığında)",
+    "family": "Tannerellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Parabacteroides merdae",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Anti-inflamatuar",
+    "effects": "Anti-inflamatuar",
+    "diseases": "Metabolik disfonksiyon (azlığında)",
+    "family": "Tannerellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Parabacteroides johnsonii",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Immun modülasyon",
+    "effects": "Immun modülasyon",
+    "diseases": "Immun tolerans bozukluğu (azlığında)",
+    "family": "Tannerellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Parabacteroides gordonii",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Kommensal",
+    "effects": "Kommensal",
+    "diseases": "Normal flora dengesizliği (azlığında)",
+    "family": "Tannerellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Parabacteroides chongii",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Bilinmiyor",
+    "effects": "Bilinmiyor",
+    "diseases": "Sindirim problemleri (azlığında)",
+    "family": "Tannerellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Parabacteroides goldsteinii",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Bilinmiyor",
+    "effects": "Bilinmiyor",
+    "diseases": "Bağırsak disbiyozu (azlığında)",
+    "family": "Tannerellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Parabacteroides faecis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Bilinmiyor",
+    "effects": "Bilinmiyor",
+    "diseases": "Dışkı mikrobiyota dengesizliği (azlığında)",
+    "family": "Tannerellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella copri",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Cift Yonlu",
+    "metabolism": "Nişasta metabolizması, suksinat üretimi",
+    "effects": "IL-6/STAT3 yoluyla termogenezi destekler",
+    "diseases": "Romatoid artrit, metabolik sendrom (çokluğunda); İnsülin direnci (azlığında)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella bivia",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Proteolitik aktivite, inflamasyon",
+    "effects": "Pro-inflamatuar, nötrfil aktivasyonu",
+    "diseases": "Jinekolojik enfeksiyonlar, pelvic inflamatuar hastalık, bartholin absesi (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella buccalis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Pro-inflamatuar",
+    "effects": "Pro-inflamatuar",
+    "diseases": "Periodontitis, aspirasyon pnömonisi (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella dentalis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Pro-inflamatuar",
+    "effects": "Pro-inflamatuar",
+    "diseases": "Dental enfeksiyonlar, endodontik apse (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella denticola",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Pro-inflamatuar",
+    "effects": "Pro-inflamatuar",
+    "diseases": "Periodontitis, oral kanser riski (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella disiens",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Pro-inflamatuar",
+    "effects": "Pro-inflamatuar",
+    "diseases": "Oral enfeksiyonlar, peridontal apse (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella intermedia",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Th17 indüksiyonu, IL-17 artışı",
+    "effects": "Th17 indüksiyonu, IL-17 artışı",
+    "diseases": "Periodontitis, romatoid artrit şiddetlenmesi, preterm doğum (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella melaninogenica",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Hemaglutinasyon, proteaz aktivitesi",
+    "effects": "Hemaglutinasyon, proteaz aktivitesi",
+    "diseases": "Periodontitis, pulpa enfeksiyonları, akciğer absesi (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella nigrescens",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Romatoid artrit ile ilişkili, sitokin salınımı",
+    "effects": "Romatoid artrit ile ilişkili",
+    "diseases": "Periodontitis, eklem inflamasyonu (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella oralis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Pro-inflamatuar",
+    "effects": "Pro-inflamatuar",
+    "diseases": "Periodontal hastalıklar (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella oris",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Pro-inflamatuar",
+    "effects": "Pro-inflamatuar",
+    "diseases": "Oral enfeksiyonlar, plevral empyema (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella pallens",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Düşük virülans",
+    "effects": "Düşük virülans",
+    "diseases": "Oral karies, periodontal hastalık (nadir) (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella salivae",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Pro-inflamatuar",
+    "effects": "Pro-inflamatuar",
+    "diseases": "Periodontitis, oral enfeksiyonlar (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella scopos",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Bilinmiyor",
+    "effects": "Bilinmiyor",
+    "diseases": "İntestinal inflamasyon (sınırlı veri) (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella stercorea",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Kommensal",
+    "effects": "Kommensal",
+    "diseases": "Bağırsak disbiyozu (azlığında)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella timonensis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Pro-inflamatuar",
+    "effects": "Pro-inflamatuar",
+    "diseases": "Yara enfeksiyonları, apse (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Prevotella veroralis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Pro-inflamatuar",
+    "effects": "Pro-inflamatuar",
+    "diseases": "Periodontitis, aspirasyon pnömonisi (çokluğunda)",
+    "family": "Prevotellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Alistipes putredinis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "İndol üretimi (anti-inflamatuar)",
+    "effects": "Barsak homeostaz",
+    "diseases": "Bağırsak homeostaz bozukluğu (azlığında)",
+    "family": "Rikenellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Alistipes finegoldii",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Amino asit fermentasyonu",
+    "effects": "Bakteriyemi indükleyebilir",
+    "diseases": "Bakteriyemi (özellikle yaşlılarda), apandisit, intra-abdominal enfeksiyonlar (çokluğunda)",
+    "family": "Rikenellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Alistipes shahii",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Pro-inflamatuar potansiyel",
+    "effects": "Pro-inflamatuar potansiyel",
+    "diseases": "Abdominal enfeksiyonlar (çokluğunda)",
+    "family": "Rikenellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Alistipes onderdonkii",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Bilinmiyor",
+    "effects": "Bilinmiyor",
+    "diseases": "Bakteriyemi, gastrointestinal enfeksiyonlar (çokluğunda)",
+    "family": "Rikenellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Barnesiella viscericola",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "SCFA üretimi (asetat, süksinat)",
+    "effects": "SCFA üretimi",
+    "diseases": "Bağırsak disbiyozu (azlığında)",
+    "family": "Barnesiellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Barnesiella intestinihominis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "İnsülin sensitizasyonu, FGF21 artışı",
+    "effects": "Tight junction protein artışı (ZO-1, okludin), IL-10 artışı",
+    "diseases": "Bozulmuş glukoz regülasyonu (IGR), Tip 2 diyabet, intestinal bariyer disfonksiyonu (azlığında)",
+    "family": "Barnesiellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Odoribacter splanchnicus",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "Penta-asil LPS (düşük endotoksisite, TLR4-TRIF yolu)",
+    "effects": "Anti-inflamatuar",
+    "diseases": "İBD, metabolik sendrom, ADHD (azlığında); Akut koroner sendrom, kronik böbrek hastalığı (çokluğunda)",
+    "family": "Odoribacteraceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Odoribacter laneus",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "SCFA üretimi (asetat, bütirat, proprionat)",
+    "effects": "SCFA üretimi",
+    "diseases": "Bağırsak disbiyozu, metabolik bozukluk (azlığında)",
+    "family": "Odoribacteraceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Butyricimonas virosa",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "GLP-1 reseptör aktivasyonu, insülin sensitizasyonu",
+    "effects": "GPR43/GPR109a aktivasyonu, anti-inflamatuar",
+    "diseases": "Obezite, Tip 2 diyabet, metabolik sendrom (azlığında)",
+    "family": "Odoribacteraceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Butyricimonas synergistica",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Faydali",
+    "metabolism": "SCFA üretimi",
+    "effects": "SCFA üretimi",
+    "diseases": "Sindirim problemleri, metabolik disfonksiyon (azlığında)",
+    "family": "Odoribacteraceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Porphyromonas asaccharolytica",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Pro-inflamatuar, nekrotizan enfeksiyonlar",
+    "effects": "Pro-inflamatuar",
+    "diseases": "Yumuşak doku enfeksiyonları, periodontal hastalık (çokluğunda)",
+    "family": "Porphyromonadaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Porphyromonas gingivalis",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "Proteaz (gingipain), kollajenaz, BCAA artışı",
+    "effects": "Th17/Treg disbalansı, IL-6, TNF-α artışı, Leaky Gut indüksiyonu",
+    "diseases": "Periodontitis, IBD, romatoid artrit, Parkinson, Alzheimer, ateroskleroz, Tip 2 diyabet (çokluğunda)",
+    "family": "Porphyromonadaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Tannerella forsythia",
+    "gram": "-",
+    "oxygen": "Katı Anaerob",
+    "class": "Patojen",
+    "metabolism": "IL-1β, TNF-α artışı, periodontal yıkım",
+    "effects": "IL-1β, TNF-α artışı",
+    "diseases": "Periodontitis, IBD, kolorektal kanser riski, romatoid artrit (çokluğunda)",
+    "family": "Tannerellaceae",
+    "phylum": "Bacteroidetes"
+  },
+  {
+    "name": "Escherichia coli",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Cift Yonlu",
+    "metabolism": "Fermentatif (glukoz, laktoz), sitrat pozitif, katalaz pozitif, oksidaz negatif",
+    "effects": "Bağırsak florası üyesi, K12 gibi zararsız suşlar sindirime yardım eder; patojen suşlar enterotoksin, hemolizin, invazin üretir",
+    "diseases": "Sindirim sorunları, immün yetmezlik (azlığında); İshal (EHEC, ETEC, EIEC, EAEC, EPEC patotipleri), ÜYİ, sepsis, menenjit, pnömoni (çokluğunda)",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Escherichia fergusonii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, E. coli'ye benzer",
+    "effects": "Nadiren patojen",
+    "diseases": "İdrar yolu enfeksiyonları, kan dolaşımı enfeksiyonları (immün yetmezlikli hastalarda)",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Klebsiella pneumoniae",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Patojen",
+    "metabolism": "Fermentatif (glukoz, laktoz), sitrat pozitif, üreaz negatif, kapsüllü",
+    "effects": "Mukozal yüzeylere yapışma, biyofilm oluşturma, endotoksin (LPS)",
+    "diseases": "Pnömoni (özellikle alkolikler ve diyabetiklerde), ÜYİ, karaciğer apsesi, sepsis, menenjit; Hipervirülan suşlar (hvKp) ciddi enfeksiyonlara yol açar",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Klebsiella oxytoca",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Patojen",
+    "metabolism": "Fermentatif, K. pneumoniae'ye benzer, indol pozitif",
+    "effects": "Mukozal kolonizasyon, beta-laktamaz üretimi",
+    "diseases": "Yenidoğan sepsisi, ÜYİ, pnömoni, kan dolaşımı enfeksiyonları; özellikle yoğun bakım ünitelerinde",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Klebsiella aerogenes",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, hareketli (peritrik flagella), VP pozitif",
+    "effects": "Oportünist patojen, AmpC beta-laktamaz indüksiyonu",
+    "diseases": "Hastane kaynaklı enfeksiyonlar, pnömoni, ÜYİ, kan dolaşımı enfeksiyonları; immün yetmezlikli hastalarda",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Klebsiella michiganensis",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Çevresel izolat, nadir patojen",
+    "diseases": "Nadiren insanda enfeksiyon rapor edilmiştir",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Enterobacter cloacae",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, indol negatif, VP pozitif, sitrat pozitif",
+    "effects": "Oportünist patojen, indüklenebilir AmpC beta-laktamaz, biyofilm",
+    "diseases": "Yoğun bakım enfeksiyonları, pnömoni, ÜYİ, kan dolaşımı enfeksiyonları, cerrahi yara enfeksiyonları",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Enterobacter aerogenes",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, hareketli, glukoz gazlı fermente",
+    "effects": "Oportünist patojen",
+    "diseases": "Hastane kaynaklı enfeksiyonlar; şimdi Klebsiella aerogenes olarak sınıflandırılır",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Enterobacter asburiae",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oportünist patojen",
+    "diseases": "Kan dolaşımı enfeksiyonları, solunum yolu enfeksiyonları",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Enterobacter bugandensis",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Yeni tanımlanmış tür, oportünist patojen",
+    "diseases": "İnsan enfeksiyonları nadir",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Enterobacter cancerogenus",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen olarak rapor edilmiştir",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Enterobacter hormaechei",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, E. cloacae kompleksi üyesi",
+    "effects": "Oportünist patojen",
+    "diseases": "Yoğun bakım enfeksiyonları, özellikle immün yetmezlikli hastalarda",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Enterobacter kobei",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, E. cloacae kompleksi üyesi",
+    "effects": "Oportünist patojen",
+    "diseases": "Kan dolaşımı enfeksiyonları, solunum yolu enfeksiyonları",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Enterobacter ludwigii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, E. cloacae kompleksi üyesi",
+    "effects": "Oportünist patojen",
+    "diseases": "Hastane kaynaklı enfeksiyonlar",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Enterobacter massiliensis",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Yeni tanımlanmış tür",
+    "diseases": "İnsan patojenitesi sınırlı veri",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Enterobacter mori",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Bitki patojeni olarak bilinir",
+    "diseases": "İnsan enfeksiyonları çok nadir",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Citrobacter freundii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, H2S pozitif, sitrat pozitif, indol değişken",
+    "effects": "Oportünist patojen, enterobakteriyal ortak antijen (ECA)",
+    "diseases": "ÜYİ, kan dolaşımı enfeksiyonları, menenjit (özellikle yenidoğanlarda), karın içi enfeksiyonlar",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Citrobacter koseri",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, H2S pozitif, indol pozitif, sitrat pozitif",
+    "effects": "Nörotropik özellik, beyin apsesi oluşturma eğilimi",
+    "diseases": "Yenidoğan menenjiti, beyin apsesi, sepsis; C. freundii'den daha agresif seyir",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Citrobacter youngae",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Citrobacter amalonaticus",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Citrobacter braakii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Citrobacter farmeri",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Citrobacter gillenii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Citrobacter rodentium",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Farelerde intestinal patojen",
+    "diseases": "İnsan patojenitesi sınırlı",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Citrobacter sedlakii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Citrobacter werkmanii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Proteus mirabilis",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif (glukoz), laktoz negatif, H2S pozitif, üreaz pozitif, hareketli",
+    "effects": "Üreaz aktivitesiyle idrarda amonyak üretimi (pH artışı), kristal oluşumu, biyofilm, invazyon",
+    "diseases": "Komplike ÜYİ (özellikle taş oluşumuyla birlikte), prostatit, septisemi, yara enfeksiyonları; taş oluşumuna predispozisyon",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Proteus vulgaris",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, indol pozitif, P. mirabilis'ten farklı",
+    "effects": "Oportünist patojen",
+    "diseases": "ÜYİ, yara enfeksiyonları, akciğer enfeksiyonları; P. mirabilis'ten daha az görülür",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Proteus penneri",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Morganella morganii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, indol pozitif, H2S negatif, üreaz pozitif, hareketsiz",
+    "effects": "Oportünist patojen, histidin dekarboksilaz pozitif",
+    "diseases": "ÜYİ, karın içi enfeksiyonlar, yara enfeksiyonları, sepsis; özellikle hastane ortamında",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Morganella psychrotolerans",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, psikrotrofik (düşük sıcaklıkta büyüme)",
+    "effects": "Çevresel izolat",
+    "diseases": "İnsan patojenitesi belirsiz",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Providencia stuartii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, üreaz pozitif, hareketli, mannitol negatif",
+    "effects": "Oportünist patojen, üreaz aktivitesi yüksek",
+    "diseases": "Kronik bakım ünitelerinde ÜYİ (özellikle kateter ilişkili), yara enfeksiyonları; antibiyotik direnci yüksek",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Providencia alcalifaciens",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Gastroenterit ile ilişkili",
+    "diseases": "Seyahatci ishalli, gastroenterit",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Providencia rettgeri",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, üreaz pozitif",
+    "effects": "Oportünist patojen",
+    "diseases": "ÜYİ, yara enfeksiyonları",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Providencia heimbachae",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Tavuklarda patojen",
+    "diseases": "İnsan enfeksiyonları nadir",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Providencia rustigianii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Serratia marcescens",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif (glukoz, maltoz), laktoz negatif, lipaz pozitif, DNAaz pozitif, prodigiosin (kırmızı pigment) üretimi",
+    "effects": "Oportünist patojen, biyofilm, proteaz (serralisin), hemolizin, nöraminidaz",
+    "diseases": "Hastane kaynaklı enfeksiyonlar (pnömoni, ÜYİ, kan dolaşımı enfeksiyonları, endokardit, menenjit), özellikle immün yetmezlikli ve yanık hastalarında; pigmentli koloniler tanıda yardımcı",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Serratia liquefaciens",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, jelatinaz pozitif, hareketli",
+    "effects": "Oportünist patojen",
+    "diseases": "Kan dolaşımı enfeksiyonları, solunum yolu enfeksiyonları, yara enfeksiyonları",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Serratia fonticola",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Çevresel izolat (su kaynaklı)",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Serratia grimesii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Serratia odorifera",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, özgün koku (mısır/ekşi koku)",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Serratia plymuthica",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Serratia rubidaea",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, kırmızı pigment üretimi",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Hafnia alvei",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, indol negatif, VP pozitif (22°C'de), ornitin dekarboksilaz pozitif, H2S negatif, hareketli",
+    "effects": "Oportünist patojen, yetim enterobakteri",
+    "diseases": "Nadiren bakteriyemi, solunum yolu enfeksiyonları, gastroenterit (rolü tartışmalı); genellikle kontaminant olarak değerlendirilir",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Edwardsiella tarda",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Patojen",
+    "metabolism": "Fermentatif (glukoz, maltoz), indol pozitif, H2S pozitif, hareketli, oksidaz negatif",
+    "effects": "Zoonotik patojen, su ortamlarından izole edilir",
+    "diseases": "Gastroenterit (balık tüketiminden), bakteriyemi, menenjit, kolesistit, osteomiyelit; immün yetmezlikli hastalarda ciddi seyir",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Plesiomonas shigelloides",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Patojen",
+    "metabolism": "Fermentatif, oksidaz pozitif (Enterobacteriaceae'de nadir), inozitol pozitif",
+    "effects": "Su kaynaklı patojen, sıcak iklimlerde yaygın",
+    "diseases": "Gastroenterit (özellikle çocuklarda ve tropikal bölgelerde), sepsis (immün yetmezlikli hastalarda), menenjit",
+    "family": "Enterobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Pseudomonas aeruginosa",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif (glukoz oksidatif), oksidaz pozitif, katalaz pozitif, sitrat pozitif, hareketli",
+    "effects": "Oportünist patojen, ekzotoksin A, laseraslar, piyosiyanin, piyoverdin, biyofilm, Tip III salgı sistemi",
+    "diseases": "Kistik fibroziste kronik akciğer enfeksiyonları, yanık enfeksiyonları, kornea ülseri (kontakt lensle ilişkili), sepsis, endokardit, osteomiyelit; doğal dirençli çoklu antibiyotiklere",
+    "family": "Pseudomonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Pseudomonas putida",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, toluen/ksilen metabolizması",
+    "effects": "Çevresel bakteri, biyoremediasyon ajanı",
+    "diseases": "Nadiren oportünist enfeksiyonlar (immün yetmezlikli hastalarda)",
+    "family": "Pseudomonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Pseudomonas fluorescens",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, floresan pigment (piyoverdin) üretimi",
+    "effects": "Saprofit, psikrotrofik",
+    "diseases": "Nadiren kan dolaşımı enfeksiyonları (kontamine kan ürünleriyle ilişkili)",
+    "family": "Pseudomonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Pseudomonas stutzeri",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, denitrifikasyon yapabilen, oksidaz pozitif",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren pulmoner enfeksiyonlar, bakteriyemi",
+    "family": "Pseudomonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Pseudomonas mendocina",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren patojen",
+    "family": "Pseudomonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Pseudomonas monteilii",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren hastane kaynaklı enfeksiyonlar",
+    "family": "Pseudomonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Pseudomonas plecoglossicida",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif",
+    "effects": "Balık patojeni",
+    "diseases": "İnsan patojenitesi nadir",
+    "family": "Pseudomonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Stenotrophomonas maltophilia",
+    "gram": "-",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif, oksidaz negatif, katalaz pozitif, maltoz pozitif, DNaz pozitif",
+    "effects": "Oportünist patojen, biyofilm, proteaz, lipaz, beta-laktamaz (L1 ve L2), multidrug resistance",
+    "diseases": "Ventilatör ilişkili pnömoni, bakteriyemi, ÜYİ, yara enfeksiyonları; özellikle kistik fibrozis, hematolojik malignite, yoğun bakım hastalarında; TMP-SMX direnci artmaktadır",
+    "family": "Xanthomonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter baumannii",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif, oksidaz negatif, katalaz pozitif, glukoz asimile edemeyen (çoğu suş)",
+    "effects": "Oportünist patojen, biyofilm, AbaR direnç adacıkları, siderofor (asinetobaktin), fosfolipaz D",
+    "diseases": "Yoğun bakım enfeksiyonları (pnömoni, kan dolaşımı enfeksiyonları, ÜYİ, yara enfeksiyonları), Iraqibacter (savaş yaralanmaları); pandemi dirençli suşlar (CRAB)",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter calcoaceticus",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, glukoz asimile edebilen",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren patojen",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter junii",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "Cilt florası üyesi",
+    "diseases": "Nadiren kan dolaşımı enfeksiyonları (kateter ilişkili)",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter lwoffii",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, glukoz negatif",
+    "effects": "Cilt florası üyesi",
+    "diseases": "Nadiren menenjit, bakteriyemi",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter johnsonii",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren patojen",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter radioresistens",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, radyasyona dirençli",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren patojen",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter bereziniae",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren patojen",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter guillouiae",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren patojen",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter haemolyticus",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, hemolitik",
+    "effects": "Cilt florası",
+    "diseases": "Nadiren yara enfeksiyonları",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter nosocomialis",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif",
+    "effects": "Oportünist patojen",
+    "diseases": "Hastane kaynaklı enfeksiyonlar",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter pittii",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif",
+    "effects": "Oportünist patojen",
+    "diseases": "Hastane kaynaklı enfeksiyonlar, kan dolaşımı enfeksiyonları",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter schindleri",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren patojen",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter seifertii",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif",
+    "effects": "Oportünist patojen",
+    "diseases": "Hastane kaynaklı enfeksiyonlar",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Acinetobacter ursingii",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif",
+    "effects": "Oportünist patojen",
+    "diseases": "Kan dolaşımı enfeksiyonları",
+    "family": "Moraxellaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Campylobacter concisus",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, katalaz pozitif, hareketli",
+    "effects": "Oral florası üyesi, oportünist patojen",
+    "diseases": "Gastroenterit, periodontal hastalık, Crohn hastalığı ile ilişkili (rolü tartışmalı)",
+    "family": "Campylobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Campylobacter curvus",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Nadiren gastroenterit",
+    "family": "Campylobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Campylobacter gracilis",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Periodontal enfeksiyonlar",
+    "family": "Campylobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Campylobacter rectus",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Periodontal hastalık",
+    "family": "Campylobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Campylobacter showae",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Periodontal hastalık",
+    "family": "Campylobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Campylobacter sputorum",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif",
+    "effects": "Hayvanlar ve insanlar gastrointestinal florası",
+    "diseases": "Nadiren gastroenterit",
+    "family": "Campylobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Campylobacter ureolyticus",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif, üreaz pozitif",
+    "effects": "Oral/GI florası",
+    "diseases": "Periodontal hastalık, gastroenterit",
+    "family": "Campylobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Campylobacter hominis",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "İnsan bağırsak florası",
+    "diseases": "Nadiren patojen",
+    "family": "Campylobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Campylobacter jejuni",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, katalaz pozitif, hareketli, termotolerant",
+    "effects": "Zoonotik patojen, sitotoksin (CDT), invazyon, Guillain-Barré sendromu tetikleyicisi",
+    "diseases": "Bakteriyel gastroenterit (en sık sebep, özellikle çiğ tavuk), Guillain-Barré sendromu (post-enfeksiyöz), Reiter sendromu",
+    "family": "Campylobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Campylobacter coli",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif",
+    "effects": "Zoonotik patojen",
+    "diseases": "Gastroenterit (domuz etiyle ilişkili), C. jejuni'den daha az görülür",
+    "family": "Campylobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Campylobacter fetus",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif, termotolerant",
+    "effects": "Zoonotik patojen, fetojenik",
+    "diseases": "Bakteriyemi, menenjit (immün yetmezlikli), abort (hayvanlarda), gebe kadınlarda ciddi enfeksiyonlar",
+    "family": "Campylobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Helicobacter pylori",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, katalaz pozitif, üreaz pozitif, hareketli",
+    "effects": "Gastrik mukozaya yapışma, Tip IV salgı sistemi, CagA, VacA toksinleri, kronik inflamasyon indüksiyonu",
+    "diseases": "Kronik gastrit, peptik ülser hastalığı, mide adenokarsinomu, MALT lenfoma; Azlığı: Allerji/astım riskinde artış (hijyen hipotezi)",
+    "family": "Helicobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Helicobacter cinaedi",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif, üreaz pozitif",
+    "effects": "Enterik patojen",
+    "diseases": "Gastroenterit, bakteriyemi (özellikle HIV/AIDS hastalarında), hücrelitesi",
+    "family": "Helicobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Helicobacter fennelliae",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif",
+    "effects": "Enterik patojen",
+    "diseases": "Gastroenterit (homoseksüel erkeklerde)",
+    "family": "Helicobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Helicobacter canadensis",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif",
+    "effects": "Zoonotik (tavuklar)",
+    "diseases": "Nadiren gastroenterit",
+    "family": "Helicobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Helicobacter pullorum",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif",
+    "effects": "Tavuklarda kolonizer",
+    "diseases": "Nadiren insan gastroenteriti",
+    "family": "Helicobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Helicobacter winghamensis",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif",
+    "effects": "Nadir izole edilir",
+    "diseases": "Nadiren patojen",
+    "family": "Helicobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Helicobacter bilis",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif",
+    "effects": "Hayvan patojeni",
+    "diseases": "İnsan patojenitesi belirsiz",
+    "family": "Helicobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Helicobacter hepaticus",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Non-fermentatif",
+    "effects": "Farelerde hepatit ve kanser",
+    "diseases": "İnsan patojenitesi belirsiz",
+    "family": "Helicobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Achromobacter xylosoxidans",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, katalaz pozitif",
+    "effects": "Oportünist patojen, biyofilm",
+    "diseases": "Kistik fibroziste pulmoner enfeksiyonlar, bakteriyemi, menenjit (immün yetmezlikli), peritonit",
+    "family": "Alcaligenaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Achromobacter denitrificans",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, denitrifikasyon",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren patojen",
+    "family": "Alcaligenaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Comamonas testosteroni",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, steroid degradasyonu, testosteron metabolizması",
+    "effects": "Çevresel bakteri, biyoremediasyon",
+    "diseases": "Nadiren bakteriyemi, endokardit (immün yetmezlikli)",
+    "family": "Comamonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Comamonas aquatica",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "Su kaynaklı",
+    "diseases": "Nadiren patojen",
+    "family": "Comamonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Delftia acidovorans",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren bakteriyemi, pnömoni",
+    "family": "Comamonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Cupriavidus gilardii",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren patojen",
+    "family": "Burkholderiaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Ralstonia pickettii",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif",
+    "effects": "Su kaynaklı, biyofilm oluşturucu",
+    "diseases": "Nadiren bakteriyemi (kontamine solüsyonlarla ilişkili)",
+    "family": "Burkholderiaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Sphingomonas paucimobilis",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, sarı pigment (sphingolipid)",
+    "effects": "Çevresel bakteri, biyoremediasyon",
+    "diseases": "Nadiren bakteriyemi, pnömoni, peritonit (immün yetmezlikli)",
+    "family": "Sphingomonadaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Roseomonas mucosa",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif, pembe/kırmızı pigment",
+    "effects": "Çevresel bakteri",
+    "diseases": "Yara enfeksiyonları, bakteriyemi (özellikle immün yetmezlikli), göz enfeksiyonları",
+    "family": "Acetobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Roseomonas gilardii",
+    "gram": "-",
+    "oxygen": "Strik Aerob",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif, pembe pigment",
+    "effects": "Çevresel bakteri",
+    "diseases": "Nadiren bakteriyemi",
+    "family": "Acetobacteraceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Neisseria mucosa",
+    "gram": "-",
+    "oxygen": "Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, katalaz pozitif",
+    "effects": "Oral/respiratuvar florası üyesi",
+    "diseases": "Nadiren bakteriyemi, menenjit (immün yetmezlikli)",
+    "family": "Neisseriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Neisseria sicca",
+    "gram": "-",
+    "oxygen": "Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, oksidaz pozitif",
+    "effects": "Oral florası üyesi",
+    "diseases": "Nadiren endokardit, bakteriyemi",
+    "family": "Neisseriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Neisseria flavescens",
+    "gram": "-",
+    "oxygen": "Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, sarı pigment",
+    "effects": "Oral florası",
+    "diseases": "Nadiren patojen",
+    "family": "Neisseriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Neisseria elongata",
+    "gram": "-",
+    "oxygen": "Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, filamentöz morfoloji",
+    "effects": "Oral florası",
+    "diseases": "Nadiren endokardit",
+    "family": "Neisseriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Neisseria cinerea",
+    "gram": "-",
+    "oxygen": "Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, oksidaz pozitif",
+    "effects": "Oral florası",
+    "diseases": "Nadiren patojen",
+    "family": "Neisseriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Neisseria subflava",
+    "gram": "-",
+    "oxygen": "Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, oksidaz pozitif",
+    "effects": "Oral/respiratuvar florası",
+    "diseases": "Nadiren bakteriyemi, menenjit",
+    "family": "Neisseriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Neisseria lactamica",
+    "gram": "-",
+    "oxygen": "Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, laktoz pozitif",
+    "effects": "Oral/respiratuvar florası",
+    "diseases": "Nadiren patojen; N. meningitidis karşı çapraz bağışıklık sağlayabilir",
+    "family": "Neisseriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Neisseria polysaccharea",
+    "gram": "-",
+    "oxygen": "Aerob",
+    "class": "Faydali",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, sakkaroz pozitif",
+    "effects": "Oral florası",
+    "diseases": "Nadiren patojen",
+    "family": "Neisseriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Eikenella corrodens",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, katalaz negatif",
+    "effects": "Oral florası üyesi (diş eti çukurları)",
+    "diseases": "İnsan ısırığı enfeksiyonları, plöro-pulmoner enfeksiyonler, endokardit, kemik iliği enfeksiyonları",
+    "family": "Neisseriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Kingella oralis",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Non-fermentatif, oksidaz pozitif, katalaz negatif, beta-hemolitik",
+    "effects": "Oral florası üyesi",
+    "diseases": "Endokardit, osteomiyelit, septik artrit (çocuklarda)",
+    "family": "Neisseriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Cardiobacterium hominis",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif (glukoz), oksidaz pozitif, katalaz negatif, indol pozitif",
+    "effects": "Oral/GI florası üyesi, HACEK grubu üyesi",
+    "diseases": "Subakut bakteriyel endokardit (HACEK grubu en sık nedeni), özellikle önceden kalp hastalığı olanlarda",
+    "family": "Cardiobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Suttonella indologenes",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, oksidaz pozitif, katalaz negatif, indol pozitif",
+    "effects": "HACEK grubu üyesi",
+    "diseases": "Endokardit, göz enfeksiyonları",
+    "family": "Cardiobacteriaceae",
+    "phylum": "Proteobacteria"
+  },
+  {
+    "name": "Bifidobacterium longum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif (bifid-shunt yolu), asetat ve laktat üretimi, arabinogalaktan ve bitki glikanları metabolizması",
+    "effects": "Bağırsak florası üyesi, patojenlere karşı antagonistik etki, bağışıklık modülasyonu, B vitamini üretimi",
+    "diseases": "İshal, IBS, IBD, bağışıklık yetmezliği, allerji (azlığında); Nadiren enfeksiyon (immün yetmezlikli) (çokluğunda)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Bifidobacterium adolescentis",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, nişasta ve dirençli nişasta metabolizması, ksilan ve arabinoksilan degradasyonu",
+    "effects": "Yetişkin bağırsak florası dominant üyesi (%60-80), anti-inflamatuar sitokin indüksiyonu, intestinal bariyer korunması",
+    "diseases": "IBD, ülseratif kolit, Crohn hastalığı, metabolik sendrom (azlığında); Nadiren oportünist enfeksiyon (çokluğunda)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Bifidobacterium bifidum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, insan sütü oligosakkaritleri (HMO) metabolizması, ekstraselüler glikozidazlar",
+    "effects": "Bebek bağırsak florası dominant üyesi (%60-70), mukus degradasyonu, patojen antagonizması",
+    "diseases": "Bebeklerde ishal, allerji, astım riski (azlığında); Nadiren enfeksiyon (çokluğunda)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Bifidobacterium breve",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, HMO metabolizması (2'-FL), kısa zincirli yağ asidi üretimi",
+    "effects": "Bebek bağırsak florası, kolonizasyon direnci, immün tolerans gelişimi",
+    "diseases": "Nekrotizan enterokolit, allerji (azlığında); Nadiren bakteriyemi (prematüre) (çokluğunda)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Bifidobacterium catenulatum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, HMO ve bitki glikanları metabolizması",
+    "effects": "Yetişkin bağırsak florası, çapraz beslenme ile bifidobakteriyal sinerji",
+    "diseases": "Bağırsak disbiyozu (azlığında); Nadiren enfeksiyon (çokluğunda)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Bifidobacterium angulatum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif",
+    "effects": "Bağırsak florası üyesi",
+    "diseases": "Bağırsak disbiyozu (azlığında)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Bifidobacterium animalis",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, mannoz metabolizması, ticari probiyotik suşlar (BB-12)",
+    "effects": "Probiyotik, gastrointestinal transit düzenlenmesi, patojen inhibisyonu",
+    "diseases": "Konstipasyon, IBS (azlığında); Nadiren enfeksiyon (çokluğunda)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Bifidobacterium dentium",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, geniş karbonhidrat metabolizması (28 farklı kaynak), asetat/laktat üretimi",
+    "effects": "Oral florası üyesi, dental karies ile ilişkili, oportünist patojen",
+    "diseases": "Dental karies, endokardit, akciğer enfeksiyonları (immün yetmezlikli) (çokluğunda)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Bifidobacterium gallicum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, asetat ve laktat üretimi",
+    "effects": "Bağırsak florası üyesi",
+    "diseases": "Bağırsak disbiyozu (azlığında)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Bifidobacterium pseudocatenulatum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, fukozillenmiş HMO metabolizması, ksilanaz aktivitesi",
+    "effects": "Yetişkin bağırsak florası, bitki glikanları adaptasyonu",
+    "diseases": "Bağırsak disbiyozu, metabolik hastalıklar (azlığında)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Bifidobacterium pseudolongum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, nişasta metabolizması (tip 1 pullulanaz), çapraz beslenme sağlayıcı",
+    "effects": "Bağırsak florası, diğer bifidobakteriler için substrat üretimi",
+    "diseases": "Bağırsak disbiyozu (azlığında)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Bifidobacterium scardovii",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, geniş substrat kullanımı",
+    "effects": "İnsan bağırsak florası (nadir)",
+    "diseases": "Bağırsak disbiyozu (azlığında)",
+    "family": "Bifidobacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces odontolyticus",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, asit üretimi, katalaz negatif",
+    "effects": "Oral florası üyesi, diş plağı oluşumu, oportünist patojen",
+    "diseases": "Endokardit, göz enfeksiyonları, kafa içi enfeksiyonlar, aktinomikoz (nadiren) (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces naeslundii",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, katalaz negatif",
+    "effects": "Oral florası üyesi, diş plağı, oportünist patojen",
+    "diseases": "Endokardit (protez valf), periodontal hastalık, akciğer enfeksiyonları, beyin apsesi (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces viscosus",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası, diş plağı oluşumu",
+    "diseases": "Periodontal hastalık, endokardit (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces israelii",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, katalaz negatif",
+    "effects": "Oral florası üyesi, ray fungus",
+    "diseases": "Klasik aktinomikoz (servikofasiyal, torasik, abdominal), kronik granülomatöz enfeksiyon, sinüzit, kafa içi enfeksiyonlar (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces meyeri",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Aktinomikoz, akciğer enfeksiyonları (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces neuii",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, katalaz pozitif (nadir)",
+    "effects": "Cilt florası",
+    "diseases": "Cilt ve yumuşak doku enfeksiyonları, mastit, bakteriyemi (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces turicensis",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası, idrar yolu florası",
+    "diseases": "Üriner sistem enfeksiyonları, pelvik enfeksiyonlar (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces europaeus",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral/Gİ florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces funkei",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces georgiae",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Periodontal hastalık (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces gerencseriae",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Aktinomikoz (klasik nedenlerden biri) (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces graevenitzii",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces johnsonii",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces oris",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası, diş plağı",
+    "diseases": "Periodontal hastalık (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces massiliensis",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces cardiffensis",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces dentalis",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Dental enfeksiyonlar (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces radingae",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Actinomyces slackii",
+    "gram": "+",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Cutibacterium acnes",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif (propionik asit bakterisi), lipaz aktivitesi, trigliserid hidrolizi",
+    "effects": "Cilt florası (sebase bezler), folliküler kolonizasyon, biyofilm",
+    "diseases": "Akne vulgaris, prostatit, spondilodiskit, endokardit (kontamine kan ürünleri), şant enfeksiyonları (çokluğunda); Cilt hastalıklarında düşük prevalans (azlığında)",
+    "family": "Propionibacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Cutibacterium avidum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, lipaz aktivitesi (20x daha az C. acnes'e göre), proteaz aktivitesi, jelatinaz",
+    "effects": "Cilt florası (nemli bölgeler: aksilla, perine), protein metabolizması",
+    "diseases": "Liponekrotik meme apsesi, cilt apseleri, yara enfeksiyonları, hidradenitis suppurativa, aksiller osmidroz (koku) (çokluğunda)",
+    "family": "Propionibacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Cutibacterium granulosum",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, sakkarolitik metabolizma, lipaz, hiyaluronat liyaz",
+    "effects": "Cilt florası",
+    "diseases": "Akne vulgaris (C. acnes'den daha az), cilt enfeksiyonları (çokluğunda)",
+    "family": "Propionibacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium jeikeium",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, lipofilik, çoklu antibiyotik direnci",
+    "effects": "Cilt florası (hastane ortamı), oportünist patojen",
+    "diseases": "Bakteriyemi (en sık), kateter enfeksiyonları, endokardit, ortopedik implant enfeksiyonları, immün yetmezlikli hastalarda (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium striatum",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, lipofilik, biyofilm oluşturucu, çoklu antibiyotik direnci",
+    "effects": "Cilt florası, hastane ortamı, oportünist patojen",
+    "diseases": "Bakteriyemi (en sık), pnömoni, endokardit, yara enfeksiyonları, kateter/implant enfeksiyonları, immün yetmezlikli hastalarda (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium ulcerans",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif, toksin üretimi (difteri benzeri)",
+    "effects": "Hayvanlarda zoonotik, insanlarda oportünist",
+    "diseases": "Difteri benzeri farenjit, solunum yolu enfeksiyonları, cilt ülserleri; toksijenik suşlar ciddi (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium urealyticum",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, güçlü üreaz aktivitesi",
+    "effects": "Cilt/ürogenital florası",
+    "diseases": "Kireçlenmiş sistit (encrusted cystitis), üretrit, piyelonefrit, üriner sistem taşları (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium aurimucosum",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif (glukoz), lipofilik",
+    "effects": "Cilt florası, vajinal florası",
+    "diseases": "Eritrazma, vajinal enfeksiyonlar, trichobacteriosis axillaris (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium simulans",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Cilt florası",
+    "diseases": "Nadiren oportünist enfeksiyonlar (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium minutissimum",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Cilt florası",
+    "diseases": "Eritrazma (intertrigo), kutanöz enfeksiyonlar (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium amycolatum",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, lipofilik",
+    "effects": "Cilt florası, hastane ortamı",
+    "diseases": "Yara enfeksiyonları, bakteriyemi, kateter ilişkili enfeksiyonlar (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium glucuronolyticum",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, glukuronidaz aktivitesi",
+    "effects": "Ürogenital florası",
+    "diseases": "Üretrit, prostatit, üriner sistem enfeksiyonları (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium kroppenstedtii",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, lipofilik",
+    "effects": "Cilt florası",
+    "diseases": "Granülomatöz lobüler mastit, meme apsesi, derin doku enfeksiyonları (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium lipophiloflavum",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, lipofilik",
+    "effects": "Vajinal florası",
+    "diseases": "Vajinitis (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium macginleyi",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, lipofilik",
+    "effects": "Cilt/konjunktiva florası",
+    "diseases": "Konjunktivit, keratit, göz enfeksiyonları (özellikle yoğun bakım) (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium propinquum",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Üst solunum yolu florası",
+    "diseases": "Pnömoni (immün yetmezlikli), solunum yolu enfeksiyonları (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium pseudodiphtheriticum",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Üst solunum yolu florası",
+    "diseases": "Pnömoni, solunum yolu enfeksiyonları, endokardit (C. propinquum ile birlikte) (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium riegelii",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Cilt florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium tuberculostearicum",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Cilt florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Corynebacterium xerosis",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif",
+    "effects": "Cilt florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Corynebacteriaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Rothia mucilaginosa",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral/respiratuvar florası üyesi, mukus üreten",
+    "diseases": "Endokardit, bakteriyemi, pnömoni (özellikle immün yetmezlikli), menenjit, göz enfeksiyonları (çokluğunda)",
+    "family": "Micrococcaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Rothia dentocariosa",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası, diş plağı",
+    "diseases": "Dental karies, endokardit, akciğer enfeksiyonları (çokluğunda)",
+    "family": "Micrococcaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Rothia aeria",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Micrococcaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Rothia amarae",
+    "gram": "+",
+    "oxygen": "Aerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif",
+    "effects": "Çevresel izolat",
+    "diseases": "Nadiren patojen (çokluğunda)",
+    "family": "Micrococcaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Mobiluncus curtisii",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, asit üretimi, kıvrık çubuk morfoloji",
+    "effects": "Vajinal florası (düşük prevalans), bakteriyel vajinozis ile ilişkili",
+    "diseases": "Bakteriyel vajinozis (Nugent skoru yüksek), vajinal irritasyon, rekürrens; malik asit ve trimetilamin üretimi (koku) (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Mobiluncus mulieris",
+    "gram": "+",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, M. curtisii'den daha büyük genom, daha fazla insert sekans",
+    "effects": "Vajinal florası, bakteriyel vajinozis ile güçlü ilişki",
+    "diseases": "Bakteriyel vajinozis (en sık ilişkili tür), tedavi başarısızlığı, rekürrens, preterm doğum riski (çokluğunda)",
+    "family": "Actinomycetaceae",
+    "phylum": "Actinobacteria"
+  },
+  {
+    "name": "Fusobacterium nucleatum",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif (glukoz, fruktoz, maltoz), asetat ve süksinat ana ürünler, LPS (endotoksin)",
+    "effects": "Oral florası üyesi, dental biyofilm mimarı (co-aggregation köprüsü), periodontal hastalık, sistemik yayılım, kanser ilişkisi (CRC), immün modülasyon (TLR4, NF-κB)",
+    "diseases": "Periodontal hastalık, kolorektal kanser (tümör ilerlemesi, metastaz), kötü gebelik sonuçları (APO), IBD, ateroskleroz, bakteriyemi, endokardit, beyin apsesi (çokluğunda)",
+    "family": "Fusobacteriaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Fusobacterium necrophorum",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif, lipaz, hemolizin, leukotoksin, endotoksin",
+    "effects": "Hayvanlarda nekrobacilloz, insanlarda oportünist patojen, Lemierre sendromu başlıca nedeni",
+    "diseases": "Lemierre sendromu (internal juguler ven tromboflebiti ve metastatik akciğer apsesi), peritonsiller apseden komplikasyon, baş-boyun enfeksiyonları, bakteriyemi, septik tromboflebit, karaciğer apsesi; genç yetişkinlerde sık (çokluğunda)",
+    "family": "Fusobacteriaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Fusobacterium mortiferum",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, glukoz ve fruktoz fermente, indol negatif",
+    "effects": "Bağırsak florası, oportünist patojen",
+    "diseases": "Karın içi enfeksiyonlar, bakteriyemi, karaciğer absesi; penisilin G direnci (%22), seftriakson direnci (%67) (çokluğunda)",
+    "family": "Fusobacteriaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Fusobacterium varium",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, indol pozitif",
+    "effects": "Bağırsak florası, oportünist patojen",
+    "diseases": "Karın içi enfeksiyonlar, bakteriyemi; klindamisin direnci (%48), moksifloksasin direnci (%24) (çokluğunda)",
+    "family": "Fusobacteriaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Fusobacterium ulcerans",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif",
+    "effects": "Bağırsak florası",
+    "diseases": "Nadiren patojen, bağırsak ülserleriyle ilişkili olabilir (çokluğunda)",
+    "family": "Fusobacteriaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Fusobacterium periodonticum",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası, periodontal cebler",
+    "diseases": "Periodontal hastalık, peri-implantit (çokluğunda)",
+    "family": "Fusobacteriaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Fusobacterium vincentii",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif",
+    "effects": "Oral florası",
+    "diseases": "Nekrotizan ülseratif gingivostomatit (Vincent anjini, ağız kokusu), periodontal hastalık (çokluğunda)",
+    "family": "Fusobacteriaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Leptotrichia buccalis",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, karbonhidratları laktik aside fermente",
+    "effects": "Oral florası üyesi, diş plağı oluşumu, asit üretimi diş çürüğüne katkı",
+    "diseases": "Septisemi (özellikle immün yetmezlikli), endokardit, oral apseler, periodontal hastalık; nötrofilik hastalarda bakteriyemi (çokluğunda)",
+    "family": "Leptotrichiaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Leptotrichia shahii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, laktik asit üretimi",
+    "effects": "Oral florası (gingivitis hastalarından izole)",
+    "diseases": "Gingivitis, periodontal hastalık, oportünist enfeksiyonlar (çokluğunda)",
+    "family": "Leptotrichiaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Leptotrichia trevisanii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, laktik asit üretimi",
+    "effects": "Oral florası, kan dolaşımına geçebilir",
+    "diseases": "Bakteriyemi (akut miyeloid lösemili hastalarda), immün yetmezlikli hastalarda sistemik enfeksiyonlar (çokluğunda)",
+    "family": "Leptotrichiaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Leptotrichia goodfellowii",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, laktik asit üretimi",
+    "effects": "Oral florası, kan dolaşımına geçebilir",
+    "diseases": "Bakteriyemi, endokardit (çokluğunda)",
+    "family": "Leptotrichiaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Sneathia amnii",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, glukoz, maltoz, glikojen fermente",
+    "effects": "Vajinal florası, ürogenital sistem",
+    "diseases": "Bakteriyel vajinozis, koryoamniyonit, preterm prelabor membran rüptürü (PPROM), spontan preterm doğum, intrauterin fetal ölüm, maternal/neonatal sepsis, septik abortus, HIV enfeksiyonu riski (çokluğunda)",
+    "family": "Leptotrichiaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Sneathia sanguinegens",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif (glukoz, maltoz, glikojen)",
+    "effects": "Vajinal florası, ürogenital sistem",
+    "diseases": "Postpartum bakteriyemi, neonatal sepsis, koryoamniyonit, preterm doğum, bakteriyel vajinozis, servikal kanser ile ilişkili (çokluğunda)",
+    "family": "Leptotrichiaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Streptobacillus moniliformis",
+    "gram": "-",
+    "oxygen": "Fakultatif",
+    "class": "Patojen",
+    "metabolism": "Fermentatif, L-formu oluşturabilen, zor büyüyen",
+    "effects": "Rodent (sıçan, fare) oral/nasal/konjunktival florası, zoonotik",
+    "diseases": "Sıçan ısırığı humması (rat bite fever), Haverhill humması (kontamine süt/su ile), endokardit, septik artrit, menenjit, pnomoni, hepatit, böbrek iltihabı; %10-100 mortalite (tedavi edilmezse) (çokluğunda)",
+    "family": "Leptotrichiaceae",
+    "phylum": "Fusobacteria"
+  },
+  {
+    "name": "Brachyspira pilosicoli",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif, glukoz ve fruktoz fermente, asetat/süksinat/laktat üretimi, zor büyüyen (6 gün)",
+    "effects": "İnsan ve hayvan bağırsak patojeni, kolorektal epitel apikal membrana yapışma (false brush border), invazyon yeteneği, zoonotik",
+    "diseases": "İnsan intestinal spiroketozu (HIS), kronik ishal, karın ağrısı, rektal kanama; immün yetmezlikli ve HIV+ hastalarda semptomatik; nadir spirokitemi, multi-organ yetmezliği; domuzlarda PIS, köpeklerde, kümes hayvanlarında ishal (çokluğunda)",
+    "family": "Brachyspiraceae",
+    "phylum": "Spirochaetes"
+  },
+  {
+    "name": "Brachyspira aalborgi",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif, çok zor büyüyen (2 hafta), ince/tapered uçlu (2-6 μm)",
+    "effects": "İnsan bağırsak patojeni, kolorektal epitel apikal membrana yapışma, invazyon",
+    "diseases": "İnsan intestinal spiroketozu (HIS), Batı toplumlarında genel popülasyonda HIS'nin ana nedeni (B. pilosicoli'den daha yaygın), kronik ishal; B. pilosicoli'den daha yavaş büyüme, daha az invaziv (çokluğunda)",
+    "family": "Brachyspiraceae",
+    "phylum": "Spirochaetes"
+  },
+  {
+    "name": "Brachyspira hyodysenteriae",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif, glukoz fermente, NADH oksidaz, beta-hemolitik, zor büyüyen",
+    "effects": "Domuz bağırsak patojeni (sıkı host spesifik), mukus üretimi stimülasyonu, iltihap indüksiyonu",
+    "diseases": "Domuz dizanteri (swine dysentery, SD) - şiddetli mukoemorajik kolitis, yüksek morbidite, büyüme geriliği, ölüm; insan patojenitesi yok; ekonomik olarak önemli (çokluğunda)",
+    "family": "Brachyspiraceae",
+    "phylum": "Spirochaetes"
+  },
+  {
+    "name": "Treponema denticola",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif, glukoz ve amino asitler fermente, proteaz (dentilisin), kollajenaz, fibronektinaz",
+    "effects": "İnsan oral florası, subgingival plak, periodontal hastalığın kırmızı kompleks üyesi (P. gingivalis, T. forsythia ile), invazyon, immün modülasyon",
+    "diseases": "Şiddetli periodontal hastalık (kronik periodontitis), gingivitis, peri-implantit, nekrotizan ülseratif gingivit, ağız kokusu; sistemik yayılım: endokardit, aspirasyon pnömonisi, beyin apsesi; romatoid artrit ile ilişkili (citrullinasyon) (çokluğunda)",
+    "family": "Spirochaetaceae",
+    "phylum": "Spirochaetes"
+  },
+  {
+    "name": "Treponema vincentii",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif",
+    "effects": "İnsan oral florası",
+    "diseases": "Nekrotizan ülseratif gingivostomatit (Vincent anjini, ağız kokusu), periodontal hastalık; Fusobacterium ile birlikte (çokluğunda)",
+    "family": "Spirochaetaceae",
+    "phylum": "Spirochaetes"
+  },
+  {
+    "name": "Treponema socranskii",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif, glukoz fermente, asetat/laktat/formiat üretimi",
+    "effects": "İnsan oral florası, subgingival plak, periodontal cebler",
+    "diseases": "Periodontal hastalık (şiddetli), gingivitis, peri-implantit; dişeti çekilmesi, kemiğin yıkımı; dişeti hastalığına özgü Treponema grubu üyesi (çokluğunda)",
+    "family": "Spirochaetaceae",
+    "phylum": "Spirochaetes"
+  },
+  {
+    "name": "Treponema medium",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Patojen",
+    "metabolism": "Fermentatif",
+    "effects": "İnsan oral florası, subgingival plak",
+    "diseases": "Periodontal hastalık, gingivitis (çokluğunda)",
+    "family": "Spirochaetaceae",
+    "phylum": "Spirochaetes"
+  },
+  {
+    "name": "Borrelia burgdorferi",
+    "gram": "-",
+    "oxygen": "Mikroaerofilik",
+    "class": "Patojen",
+    "metabolism": "Fermentatif (glikoliz), glukoz, gliserol, maltoz, mannoz, trehaloz kullanımı; TCA döngüsü yok, oksidatif fosforilasyon yok, de novo amino asit/lipit/nükleotid sentezi yok - host bağımlı",
+    "effects": "Zoonotik vektör-borne patojen (kene Ixodes), Lyme hastalığı etkeni, evcil döngü (kene-kemirici-kuş), çoklu host adaptasyonu, invazyon, immün evasyon (Vmp değişimi)",
+    "diseases": "Lyme hastalığı (en yaygın vektör-borne hastalık ABD'de), eritema migrans, erken dissemine Lyme (nöroborreliosis, karditis, lenfadenopati), geç Lyme (artrit, ensefalomiyelit, polinöropati); Ixodes scapularis (ABD) ve I. ricinus (Avrupa) vektörleri (çokluğunda)",
+    "family": "Borreliaceae",
+    "phylum": "Spirochaetes"
+  },
+  {
+    "name": "Akkermansia muciniphila",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, mukin degradasyonu (glikozil hidrolazlar, proteazlar, sulfatazlar, sialidazlar), asetat ve propiyonat üretimi (SCFA), glukoz ve amino asitler üzerinde zayıf büyüme",
+    "effects": "İnsan bağırsak florası üyesi (%3-5), mukus tabakası degraderi, intestinal bariyer güçlendirici, metabolik regülasyon, immün modülasyon (TLR2 aktivasyonu, Treg hücre farklılaşması), anti-inflamatuar etki, next-generation probiyotik",
+    "diseases": "Obezite, tip 2 diyabet, metabolik sendrom, kardiyovasküler hastalıklar, non-alkolik yağlı karaciğer hastalığı (NAFLD), inflamatuar bağırsak hastalıkları (IBD), kolorektal kanser, nörolojik hastalıklar (Parkinson, MS), kötü gebelik sonuçları (azlığında); İBD, Salmonella enfeksiyonu, post-antibiyotik rekolonizasyon sorunları, PCOS, endometriozis (çokluğunda)",
+    "family": "Verrucomicrobiaceae",
+    "phylum": "Verrucomicrobia"
+  },
+  {
+    "name": "Akkermansia glycaniphila",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, mukin degradasyonu, A. muciniphila'dan daha fazla glikozil hidrolaz (GH) çeşitliliği (18 vs 2 proteomda), asetat ve propiyonat üretimi, daha geniş glikan kullanım spektrumu, B12 vitamini sentezi",
+    "effects": "Pire (termite) hindgut florası, selülozik materyal fermentasyonu, simbiyotik",
+    "diseases": "İnsan patojenitesi yok; termitlerde lignoselüloz degradasyonuna katkı",
+    "family": "Verrucomicrobiaceae",
+    "phylum": "Verrucomicrobia"
+  },
+  {
+    "name": "Jonquetella anthropi",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, asakkarolitik (glukoz fermente etmez), glisin arilamidaz pozitif, asetik asit ana ürün",
+    "effects": "İnsan oral florası, subgingival plak, periodontal cebler",
+    "diseases": "Periodontal hastalık, gingivitis, endodontik enfeksiyonlar, peri-implantit; dişeti çekilmesi, kemiğin yıkımı (çokluğunda)",
+    "family": "Synergistaceae",
+    "phylum": "Synergistetes"
+  },
+  {
+    "name": "Fretibacterium fastidiosum",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, fastidiyoz, zor büyüyen, asakkarolitik, glisin arilamidaz pozitif",
+    "effects": "İnsan oral florası, subgingival plak, periodontal cebler",
+    "diseases": "Periodontal hastalık (şiddetli), gingivitis, dental karies, endodontik enfeksiyonlar, peri-implantit; diyabet ile pozitif korelasyon, kardiyovasküler hastalık riski artışı (çokluğunda)",
+    "family": "Synergistaceae",
+    "phylum": "Synergistetes"
+  },
+  {
+    "name": "Pyramidobacter piscolens",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, asakkarolitik, glisin arilamidaz pozitif, hidrojen sülfür üretimi",
+    "effects": "İnsan oral florası, subgingival plak",
+    "diseases": "Periodontal hastalık, gingivitis, oral apseler; Jonquetella anthropi ile birlikte izole edilir (çokluğunda)",
+    "family": "Synergistaceae",
+    "phylum": "Synergistetes"
+  },
+  {
+    "name": "Cloacibacillus evryensis",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, proteolitik, mukin ve mukin bileşenlerini tek karbon kaynağı olarak kullanabilen",
+    "effects": "Anaerobik çamur çökeltisi, domuz bağırsak florası, oportünist patojen",
+    "diseases": "Bakteriyemi (insanlarda ilk rapor edilen vakalar), abdominal enfeksiyonlar, immün yetmezlikli hastalarda sistemik enfeksiyonlar (çokluğunda)",
+    "family": "Synergistaceae",
+    "phylum": "Synergistetes"
+  },
+  {
+    "name": "Cloacibacillus porcorum",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif, proteolitik, mukin degradasyonu, amino asitler fermente",
+    "effects": "Domuz bağırsak florası, mukoza yüzeyi kolonizasyonu",
+    "diseases": "Domuzlarda intestinal enfeksiyonlar, bakteriyemi (insanlarda nadir); insan patojenitesi zayıf (çokluğunda)",
+    "family": "Synergistaceae",
+    "phylum": "Synergistetes"
+  },
+  {
+    "name": "Victivallis vadensis",
+    "gram": "-",
+    "oxygen": "Strik Anaerob",
+    "class": "Faydali",
+    "metabolism": "Fermentatif, glukoz fermente (asetat, süksinat, etanol ürünleri), peptidoglikan içerir, LPS yok",
+    "effects": "İnsan bağırsak florası, metagenomik olarak keşfedilmiş, zor kültürlenebilir, bağırsak mikrobiyota çeşitliliğine katkı",
+    "diseases": "Bağırsak disbiyozu, metabolik hastalıklar (azlığında); Nadiren patojen (oportünist potansiyel) (çokluğunda)",
+    "family": "Victivallaceae",
+    "phylum": "Lentisphaerae"
+  },
+  {
+    "name": "Candidatus Saccharimonas aalborgensis",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif (tahminen), küçük genom (0.7-1.0 Mb), amino asit ve vitamin auxotrofisi (host bağımlı), glukan metabolizması",
+    "effects": "İnsan oral florası (subgingival plak, dental biyofilm), gastrointestinal sistem, ürogenital sistem, cilt, Candidatus statüsü (kültürlenmemiş), epibiyont (başka bakterilere bağlı yaşam), Actinomyces odontolyticus ile simbiyoz",
+    "diseases": "Periodontal hastalık, gingivitis, dental karies, oral enfeksiyonlar; immün yetmezlikli hastalarda sistemik enfeksiyon riski; diğer bakterilerle kompleks etkileşimler (çokluğunda)",
+    "family": "Saccharibacteria (TM7)",
+    "phylum": "Candidatus (TM7/SR1)"
+  },
+  {
+    "name": "Candidatus Saccharibacteria (TM7) - Genel",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif (tahminen), ultra-küçük genom (0.5-1.0 Mb), amino asit, nükleotid, lipit, kofaktör auxotrofisi (host bağımlı, tam simbiyont veya parazit), glukan metabolizması",
+    "effects": "İnsan oral florası (%90+ prevalans), gastrointestinal sistem, ürogenital sistem, solunum yolu, cilt, meme sütü; Candidate Phyla Radiation (CPR) üyesi, microbial dark matter",
+    "diseases": "Periodontal hastalık, gingivitis, oral halitozis (kötü nefes), immün yetmezlikli hastalarda invaziv enfeksiyonlar (çokluğunda); Oral mikrobiyota dengesizliği, diğer patojenlerin kolonizasyonu (azlığında)",
+    "family": "Saccharibacteria (TM7)",
+    "phylum": "Candidatus (TM7/SR1)"
+  },
+  {
+    "name": "Candidatus Absconditabacteria (SR1) - Genel",
+    "gram": "-",
+    "oxygen": "Anaerob",
+    "class": "Oportunist",
+    "metabolism": "Fermentatif (tahminen), ultra-küçük genom (0.5-1.0 Mb), amino asit ve vitamin auxotrofisi (host bağımlı), Candidatus statüsü (kültürlenmemiş)",
+    "effects": "İnsan oral florası (tükürük, dental plak, subgingival bölge), gastrointestinal sistem; Candidate Phyla Radiation (CPR) üyesi, microbial dark matter",
+    "diseases": "Periodontal hastalık, gingivitis, oral enfeksiyonlar; immün yetmezlikli hastalarda sistemik enfeksiyon riski (çokluğunda); Oral mikrobiyota dengesizliği (azlığında)",
+    "family": "Absconditabacteria (SR1)",
+    "phylum": "Candidatus (TM7/SR1)"
+  }
+];
+
+        // Extract unique diseases from data
+        function extractDiseases() {
+            const diseases = new Set();
+            bacteriaData.forEach(b => {
+                // Split diseases by common delimiters and clean up
+                const diseaseList = b.diseases.split(/[,;()]/).map(d => d.trim()).filter(d => d.length > 2);
+                diseaseList.forEach(d => {
+                    // Remove "azlığında", "çokluğunda", etc. to get clean disease names
+                    const cleanDisease = d.replace(/\(azlığında\)|\(çokluğunda\)/g, '').trim();
+                    if (cleanDisease && cleanDisease.length > 2) {
+                        diseases.add(cleanDisease);
+                    }
+                });
+            });
+            return Array.from(diseases).sort();
+        }
+
+        // State
+        let filteredData = [...bacteriaData];
+        let displayedCount = 0;
+        const ITEMS_PER_PAGE = 60;
+        let selectedDiseases = [];
+
+        // Initialize Lucide icons
+        lucide.createIcons();
+
+        // Populate disease dropdown
+        function populateDiseaseDropdown() {
+            const dropdown = document.getElementById('diseaseDropdown');
+            const diseases = extractDiseases();
+            
+            dropdown.innerHTML = diseases.map(disease => `
+                <div class="multi-select-option" data-value="${disease}" onclick="toggleDisease('${disease}')">
+                    <div class="multi-select-checkbox">
+                        <i data-lucide="check" class="w-3 h-3 text-white hidden"></i>
+                    </div>
+                    <span class="text-sm text-slate-300">${disease}</span>
+                </div>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        // Toggle disease dropdown
+        function toggleDiseaseDropdown() {
+            const dropdown = document.getElementById('diseaseDropdown');
+            dropdown.classList.toggle('active');
+        }
+
+        // Toggle disease selection
+        function toggleDisease(disease) {
+            const index = selectedDiseases.indexOf(disease);
+            if (index > -1) {
+                selectedDiseases.splice(index, 1);
+            } else {
+                selectedDiseases.push(disease);
+            }
+            updateDiseaseUI();
+            filterData();
+        }
+
+        // Update disease UI
+        function updateDiseaseUI() {
+            // Update checkboxes
+            document.querySelectorAll('.multi-select-option').forEach(option => {
+                const disease = option.dataset.value;
+                const checkbox = option.querySelector('.multi-select-checkbox');
+                const checkIcon = checkbox.querySelector('i');
+                
+                if (selectedDiseases.includes(disease)) {
+                    option.classList.add('selected');
+                    checkIcon.classList.remove('hidden');
+                } else {
+                    option.classList.remove('selected');
+                    checkIcon.classList.add('hidden');
+                }
+            });
+
+            // Update trigger text
+            const triggerText = document.getElementById('diseaseTriggerText');
+            if (selectedDiseases.length === 0) {
+                triggerText.textContent = 'Hastalik secin...';
+            } else if (selectedDiseases.length === 1) {
+                triggerText.textContent = selectedDiseases[0];
+            } else {
+                triggerText.textContent = `${selectedDiseases.length} hastalik secildi`;
+            }
+
+            // Update tags
+            const tagsContainer = document.getElementById('selectedDiseaseTags');
+            tagsContainer.innerHTML = selectedDiseases.map(disease => `
+                <span class="selected-tag">
+                    ${disease}
+                    <button onclick="event.stopPropagation(); toggleDisease('${disease}')" class="hover:text-white">
+                        <i data-lucide="x" class="w-3 h-3"></i>
+                    </button>
+                </span>
+            `).join('');
+            
+            lucide.createIcons();
+        }
+
+        // Close dropdown when clicking outside
+        document.addEventListener('click', (e) => {
+            const container = document.getElementById('diseaseFilterContainer');
+            if (!container.contains(e.target)) {
+                document.getElementById('diseaseDropdown').classList.remove('active');
+            }
+        });
+
+        // Get Class Color
+        function getClassColor(cls) {
+            switch(cls) {
+                case 'Faydali': return 'status-beneficial';
+                case 'Patojen': return 'status-pathogen';
+                case 'Oportunist': return 'status-opportunist';
+                case 'Cift Yonlu': return 'status-dual';
+                default: return 'bg-slate-700 text-slate-300';
+            }
+        }
+
+        // Get Class Icon
+        function getClassIcon(cls) {
+            switch(cls) {
+                case 'Faydali': return 'shield-check';
+                case 'Patojen': return 'alert-triangle';
+                case 'Oportunist': return 'help-circle';
+                case 'Cift Yonlu': return 'git-branch';
+                default: return 'circle';
+            }
+        }
+
+        // Get Phylum Class
+        function getPhylumClass(phylum) {
+            return 'phylum-' + phylum.replace(/\s+/g, '-').replace(/[()]/g, '');
+        }
+
+        // Render Cards
+        function renderCards(reset = false) {
+            const grid = document.getElementById('bacteriaGrid');
+            const noResults = document.getElementById('noResults');
+            const loadMoreBtn = document.getElementById('loadMoreBtn');
+
+            if (reset) {
+                grid.innerHTML = '';
+                displayedCount = 0;
+            }
+
+            if (filteredData.length === 0) {
+                noResults.classList.remove('hidden');
+                loadMoreBtn.classList.add('hidden');
+                return;
+            } else {
+                noResults.classList.add('hidden');
+            }
+
+            const toDisplay = filteredData.slice(displayedCount, displayedCount + ITEMS_PER_PAGE);
+
+            toDisplay.forEach((bacteria, index) => {
+                const card = document.createElement('div');
+                card.className = `bacteria-card glass rounded-xl p-6 cursor-pointer animate-fade-in ${getPhylumClass(bacteria.phylum)}`;
+                card.style.animationDelay = `${index * 0.05}s`;
+
+                const statusClass = getClassColor(bacteria.class);
+                const iconName = getClassIcon(bacteria.class);
+
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div>
+                            <div class="phylum-badge inline-flex items-center gap-1.5 px-3 py-1 rounded-full text-xs font-medium text-blue-300 mb-2">
+                                <span class="w-1.5 h-1.5 rounded-full bg-blue-400"></span>
+                                ${bacteria.phylum}
+                            </div>
+                            <h3 class="text-lg font-bold text-white leading-tight">${bacteria.name}</h3>
+                            <p class="text-xs text-slate-400 mt-1 mono">${bacteria.family}</p>
+                        </div>
+                        <div class="${statusClass} px-3 py-1 rounded-lg text-xs font-semibold flex items-center gap-1.5">
+                            <i data-lucide="${iconName}" class="w-3.5 h-3.5"></i>
+                            ${bacteria.class}
+                        </div>
+                    </div>
+
+                    <div class="space-y-3 mb-4">
+                        <div class="flex items-center gap-3 text-sm">
+                            <span class="w-20 text-slate-500 text-xs uppercase tracking-wider">Gram</span>
+                            <span class="font-mono font-medium ${bacteria.gram === '+' ? 'text-purple-400' : 'text-pink-400'}">
+                                ${bacteria.gram === '+' ? 'Gram (+)' : 'Gram (-)'}
+                            </span>
+                        </div>
+                        <div class="flex items-center gap-3 text-sm">
+                            <span class="w-20 text-slate-500 text-xs uppercase tracking-wider">Oksijen</span>
+                            <span class="text-slate-300">${bacteria.oxygen}</span>
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-700/50 pt-4 mt-4">
+                        <p class="text-xs text-slate-400 uppercase tracking-wider mb-2">Metabolizma</p>
+                        <p class="text-sm text-slate-300 line-clamp-2 leading-relaxed">${bacteria.metabolism}</p>
+                    </div>
+
+                    <div class="mt-4 flex items-center justify-between text-xs text-slate-500">
+                        <span>Detaylar icin tiklayin</span>
+                        <i data-lucide="arrow-right" class="w-4 h-4"></i>
+                    </div>
+                `;
+
+                card.onclick = () => openModal(bacteria);
+                grid.appendChild(card);
+            });
+
+            displayedCount += toDisplay.length;
+
+            // Show/hide load more button
+            if (displayedCount < filteredData.length) {
+                loadMoreBtn.classList.remove('hidden');
+            } else {
+                loadMoreBtn.classList.add('hidden');
+            }
+
+            lucide.createIcons();
+        }
+
+        // Filter Function
+        function filterData() {
+            const searchTerm = document.getElementById('searchInput').value.toLowerCase();
+            const phylum = document.getElementById('phylumFilter').value;
+            const cls = document.getElementById('classFilter').value;
+
+            filteredData = bacteriaData.filter(b => {
+                const matchesSearch = !searchTerm || 
+                    b.name.toLowerCase().includes(searchTerm) ||
+                    b.metabolism.toLowerCase().includes(searchTerm) ||
+                    b.diseases.toLowerCase().includes(searchTerm) ||
+                    b.effects.toLowerCase().includes(searchTerm) ||
+                    b.family.toLowerCase().includes(searchTerm);
+
+                const matchesPhylum = !phylum || b.phylum === phylum;
+                const matchesClass = !cls || b.class === cls;
+                
+                // Check if bacteria matches any selected disease
+                const matchesDisease = selectedDiseases.length === 0 || selectedDiseases.some(disease => 
+                    b.diseases.toLowerCase().includes(disease.toLowerCase())
+                );
+
+                return matchesSearch && matchesPhylum && matchesClass && matchesDisease;
+            });
+
+            renderCards(true);
+            updateActiveFilters();
+        }
+
+        // Update Active Filters Display
+        function updateActiveFilters() {
+            const container = document.getElementById('activeFilters');
+            container.innerHTML = '';
+
+            const searchTerm = document.getElementById('searchInput').value;
+            const phylum = document.getElementById('phylumFilter').value;
+            const cls = document.getElementById('classFilter').value;
+
+            if (searchTerm) {
+                addFilterTag(container, `Arama: ${searchTerm}`, () => {
+                    document.getElementById('searchInput').value = '';
+                    filterData();
+                });
+            }
+            if (phylum) {
+                addFilterTag(container, phylum, () => {
+                    document.getElementById('phylumFilter').value = '';
+                    filterData();
+                });
+            }
+            if (cls) {
+                addFilterTag(container, cls, () => {
+                    document.getElementById('classFilter').value = '';
+                    filterData();
+                });
+            }
+        }
+
+        function addFilterTag(container, text, onRemove) {
+            const tag = document.createElement('span');
+            tag.className = 'inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg bg-blue-500/20 text-blue-300 text-sm border border-blue-500/30';
+            tag.innerHTML = `
+                ${text}
+                <button class="hover:text-white transition-colors" onclick="(${onRemove.toString()})()">
+                    <i data-lucide="x" class="w-3.5 h-3.5"></i>
+                </button>
+            `;
+            container.appendChild(tag);
+            lucide.createIcons();
+        }
+
+        // Modal Functions
+        function openModal(bacteria) {
+            const modal = document.getElementById('detailModal');
+            const content = document.getElementById('modalContent');
+
+            const statusClass = getClassColor(bacteria.class);
+            const iconName = getClassIcon(bacteria.class);
+
+            content.innerHTML = `
+                <div class="flex justify-between items-start mb-6">
+                    <div>
+                        <div class="flex items-center gap-3 mb-2">
+                            <span class="phylum-badge px-3 py-1 rounded-full text-xs font-medium text-blue-300">
+                                ${bacteria.phylum}
+                            </span>
+                            <span class="text-slate-500 text-xs mono">${bacteria.family}</span>
+                        </div>
+                        <h2 class="text-2xl font-bold text-white mb-1">${bacteria.name}</h2>
+                    </div>
+                    <button onclick="closeModal()" class="p-2 hover:bg-slate-800 rounded-lg transition-colors">
+                        <i data-lucide="x" class="w-6 h-6 text-slate-400"></i>
+                    </button>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4 mb-6">
+                    <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                        <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Sinif</div>
+                        <div class="${statusClass} inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-sm font-semibold">
+                            <i data-lucide="${iconName}" class="w-4 h-4"></i>
+                            ${bacteria.class}
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                        <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Gram Boyama</div>
+                        <div class="text-lg font-mono font-bold ${bacteria.gram === '+' ? 'text-purple-400' : 'text-pink-400'}">
+                            ${bacteria.gram} Pozitif
+                        </div>
+                    </div>
+                    <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                        <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Oksijen Gereksinimi</div>
+                        <div class="text-slate-200 font-medium">${bacteria.oxygen}</div>
+                    </div>
+                    <div class="bg-slate-800/50 rounded-xl p-4 border border-slate-700">
+                        <div class="text-xs text-slate-500 uppercase tracking-wider mb-1">Filo</div>
+                        <div class="text-slate-200 font-medium">${bacteria.phylum}</div>
+                    </div>
+                </div>
+
+                <div class="space-y-6">
+                    <div class="bg-slate-800/30 rounded-xl p-5 border border-slate-700/50">
+                        <h3 class="text-sm font-semibold text-blue-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <i data-lucide="flask-conical" class="w-4 h-4"></i>
+                            Metabolizma
+                        </h3>
+                        <p class="text-slate-300 leading-relaxed">${bacteria.metabolism}</p>
+                    </div>
+
+                    <div class="bg-slate-800/30 rounded-xl p-5 border border-slate-700/50">
+                        <h3 class="text-sm font-semibold text-green-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <i data-lucide="activity" class="w-4 h-4"></i>
+                            Vucut Etkileri
+                        </h3>
+                        <p class="text-slate-300 leading-relaxed">${bacteria.effects}</p>
+                    </div>
+
+                    <div class="bg-slate-800/30 rounded-xl p-5 border border-slate-700/50">
+                        <h3 class="text-sm font-semibold text-red-400 uppercase tracking-wider mb-3 flex items-center gap-2">
+                            <i data-lucide="alert-circle" class="w-4 h-4"></i>
+                            Hastalik Iliskileri
+                        </h3>
+                        <p class="text-slate-300 leading-relaxed">${bacteria.diseases}</p>
+                    </div>
+                </div>
+
+                <div class="mt-6 pt-6 border-t border-slate-700/50 flex justify-end">
+                    <button onclick="closeModal()" class="px-6 py-2.5 bg-slate-800 hover:bg-slate-700 text-slate-300 rounded-lg transition-colors font-medium">
+                        Kapat
+                    </button>
+                </div>
+            `;
+
+            modal.classList.remove('hidden');
+            document.body.style.overflow = 'hidden';
+            lucide.createIcons();
+        }
+
+        function closeModal() {
+            const modal = document.getElementById('detailModal');
+            modal.classList.add('hidden');
+            document.body.style.overflow = '';
+        }
+
+        // Event Listeners
+        document.getElementById('searchInput').addEventListener('input', filterData);
+        document.getElementById('phylumFilter').addEventListener('change', filterData);
+        document.getElementById('classFilter').addEventListener('change', filterData);
+        document.getElementById('loadMoreBtn').addEventListener('click', () => renderCards(false));
+
+        // Close modal on escape key
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'Escape') closeModal();
+        });
+
+        // Initialize
+        populateDiseaseDropdown();
+        renderCards();
+    </script>
+</body>
+</html>
